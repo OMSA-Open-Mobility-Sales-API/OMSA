@@ -1,0 +1,16 @@
+{
+  "name": "omsa-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "swagger-ui-dist": "5.36.0",
+    "tailwindcss": "4.3.5"
+  }
+}

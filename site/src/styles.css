@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-white text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300;
+  }
+
+  :is(a, button):focus-visible {
+    @apply outline-2 outline-offset-4 outline-teal-700 dark:outline-teal-400;
+  }
+
+  nav a:hover {
+    @apply text-teal-800 underline dark:text-teal-300;
+  }
+}
+
+[data-theme="dark"] #api-reference {
+  color-scheme: light;
+  background: white;
+  filter: invert(1) hue-rotate(180deg);
+}

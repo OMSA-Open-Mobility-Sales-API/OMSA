@@ -1,0 +1,95 @@
+---
+import GitHubIcon from '../components/GitHubIcon.astro';
+import '../styles.css';
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repository = 'https://github.com/OMSA-Open-Mobility-Sales-API/OMSA';
+const year = new Date().getUTCFullYear();
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <script is:inline>
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      let themePreference;
+
+      try {
+        themePreference = localStorage.getItem('omsa-theme');
+      } catch {
+        // Storage may be unavailable.
+      }
+
+      function applyTheme() {
+        const dark = themePreference ? themePreference === 'dark' : systemTheme.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(dark));
+      }
+
+      applyTheme();
+      systemTheme.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('theme-toggle');
+        toggle.addEventListener('click', () => {
+          themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('omsa-theme', themePreference);
+          } catch {
+            // The current page can still switch themes.
+          }
+          applyTheme();
+        });
+        applyTheme();
+        toggle.hidden = false;
+      });
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a class="sr-only focus:not-sr-only focus:inline-block focus:p-4" href="#main">Skip to content</a>
+    <header class="border-b border-slate-200 dark:border-slate-800">
+      <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-5">
+        <a class="text-xl font-bold tracking-tight text-slate-950 dark:text-slate-100" href={`${base}/`}>OMSA</a>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+          <a class="py-2" href={`${base}/reference/`}>API reference</a>
+          <a class="py-2" href={`${base}/implementations/`}>Implementations</a>
+          <div class="inline-flex divide-x divide-slate-200 rounded-md border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+            <a class="inline-flex items-center gap-2 px-3 py-2" href={repository}>
+              <GitHubIcon />
+              GitHub
+            </a>
+            <a class="inline-flex items-center gap-2 px-3 py-2" href={`${repository}/wiki`}>
+              <GitHubIcon />
+              Wiki
+            </a>
+            <button id="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false" class="cursor-pointer px-3 py-2 hover:text-teal-800 dark:hover:text-teal-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 dark:hidden">
+                <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z" />
+              </svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" class="hidden size-4 dark:block">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1 pb-10">
+      <slot />
+    </main>
+    <footer class="border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-sm text-slate-600 dark:text-slate-400">
+        <p>Open Mobility Sales API · {year}</p>
+        <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-teal-300" href={repository}>
+          <GitHubIcon />
+          <span class="underline underline-offset-4">OMSA on GitHub</span>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
