@@ -1,4 +1,5 @@
 ---
+import EuropeJourneyMap from '../components/EuropeJourneyMap.astro';
 import Page from '../layouts/Page.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -6,8 +7,9 @@ const description = 'An open API specification for booking and reserving multimo
 ---
 
 <Page title="Open Mobility Sales API" description={description}>
-  <section class="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[1fr_15rem]">
+  <section class="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+    <EuropeJourneyMap />
+    <div class="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <div>
         <h1 class="max-w-3xl text-5xl font-bold leading-tight tracking-tight text-slate-950 sm:text-7xl dark:text-slate-100">
           Open Mobility<br class="hidden sm:block" /> Sales API
@@ -21,13 +23,6 @@ const description = 'An open API specification for booking and reserving multimo
             Download OMSA.yaml
           </a>
         </div>
-      </div>
-      <div aria-hidden="true" class="relative hidden h-44 lg:block">
-        <div class="absolute inset-x-0 top-8 h-1.5 rounded-full bg-teal-700"></div>
-        <div class="absolute left-9 top-8 h-28 w-40 rounded-bl-3xl border-b-[6px] border-l-[6px] border-slate-400"></div>
-        <div class="absolute left-6 top-[19px] size-8 rounded-full border-[6px] border-teal-700 bg-slate-50 dark:bg-slate-900"></div>
-        <div class="absolute right-0 top-[19px] size-8 rounded-full border-[6px] border-teal-700 bg-slate-50 dark:bg-slate-900"></div>
-        <div class="absolute bottom-[19px] left-44 size-8 rounded-full border-[6px] border-slate-400 bg-slate-50 dark:bg-slate-900"></div>
       </div>
     </div>
   </section>
