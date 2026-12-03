@@ -5,6 +5,8 @@ import 'swagger-ui-dist/swagger-ui.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const specUrl = `${base}/OMSA.yaml`;
+const editorUrl = new URL('https://editor.swagger.io/');
+editorUrl.searchParams.set('url', 'https://raw.githubusercontent.com/OMSA-Open-Mobility-Sales-API/OMSA/main/OMSA.yaml');
 ---
 
 <Page title="API reference | OMSA" description="Browse the Open Mobility Sales API specification.">
@@ -15,9 +17,11 @@ const specUrl = `${base}/OMSA.yaml`;
         <LucideIcon name="download" class="size-4 shrink-0" />
         <span class="underline underline-offset-4">Download OMSA.yaml</span>
       </a>
-      <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-night-accent" href="https://editor.swagger.io/">Open Swagger Editor</a>
+      <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent" href={editorUrl.href}>
+        <LucideIcon name="pencil" class="size-4 shrink-0" />
+        <span class="underline underline-offset-4">Open in Swagger Editor</span>
+      </a>
     </div>
-    <p class="mt-2 text-sm">To edit the specification, download the YAML and import it into Swagger Editor.</p>
     <noscript><p class="mt-4">The API reference uses JavaScript. You can download the YAML above.</p></noscript>
     <div id="api-reference" class="mt-6" data-spec-url={specUrl}></div>
   </div>
