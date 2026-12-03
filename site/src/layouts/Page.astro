@@ -29,6 +29,7 @@ const year = new Date().getUTCFullYear();
       function applyTheme() {
         const dark = themePreference ? themePreference === 'dark' : systemTheme.matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark-mode', dark);
         document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(dark));
       }
 
@@ -52,13 +53,13 @@ const year = new Date().getUTCFullYear();
   </head>
   <body class="flex min-h-screen flex-col">
     <a class="sr-only focus:not-sr-only focus:inline-block focus:p-4" href="#main">Skip to content</a>
-    <header class="border-b border-slate-200 dark:border-slate-800">
+    <header class="border-b border-slate-200 dark:border-night-border">
       <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-5">
-        <a class="text-xl font-bold tracking-tight text-slate-950 dark:text-slate-100" href={`${base}/`}>OMSA</a>
+        <a class="text-xl font-bold tracking-tight text-slate-950 dark:text-night-heading" href={`${base}/`}>OMSA</a>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
           <a class="py-2" href={`${base}/reference/`}>API reference</a>
           <a class="py-2" href={`${base}/implementations/`}>Implementations</a>
-          <div class="inline-flex divide-x divide-slate-200 rounded-md border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+          <div class="inline-flex divide-x divide-slate-200 rounded-md border border-slate-200 dark:divide-night-border dark:border-night-border">
             <a class="inline-flex items-center gap-2 px-3 py-2" href={repository}>
               <GitHubIcon />
               GitHub
@@ -67,7 +68,7 @@ const year = new Date().getUTCFullYear();
               <GitHubIcon />
               Wiki
             </a>
-            <button id="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false" class="cursor-pointer px-3 py-2 hover:text-teal-800 dark:hover:text-teal-300">
+            <button id="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false" class="cursor-pointer px-3 py-2 hover:text-teal-800 dark:hover:text-night-accent">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 dark:hidden">
                 <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z" />
               </svg>
@@ -83,15 +84,15 @@ const year = new Date().getUTCFullYear();
     <main id="main" class="flex-1 pb-10">
       <slot />
     </main>
-    <footer class="border-t border-slate-200 dark:border-slate-800">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-sm text-slate-600 dark:text-slate-400">
+    <footer class="border-t border-slate-200 dark:border-night-border">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-sm text-slate-600 dark:text-night-muted">
         <p>Open Mobility Sales API · {year}</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-teal-300" href={`${base}/credits/`}>
+          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-night-accent" href={`${base}/credits/`}>
             <LucideIcon name="file-text" class="size-4" />
             <span class="underline underline-offset-4">Credits and licences</span>
           </a>
-          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-teal-300" href={repository}>
+          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-night-accent" href={repository}>
             <GitHubIcon />
             <span class="underline underline-offset-4">OMSA on GitHub</span>
           </a>

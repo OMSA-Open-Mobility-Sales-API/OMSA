@@ -8,20 +8,20 @@ const description = 'An open API specification for booking public transport jour
 ---
 
 <Page title="Open Mobility Sales API" description={description}>
-  <section class="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+  <section class="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-night-border dark:bg-night-surface">
     <EuropeJourneyMap />
     <div class="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <div>
-        <h1 class="max-w-3xl text-5xl font-bold leading-tight tracking-tight text-slate-950 sm:text-7xl dark:text-slate-100">
+        <h1 class="max-w-3xl text-5xl font-bold leading-tight tracking-tight text-slate-950 sm:text-7xl dark:text-night-heading">
           Open Mobility<br class="hidden sm:block" /> Sales API
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">{description}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a class="inline-flex items-center gap-2 rounded-md bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900" href={`${base}/reference/`}>
+          <a class="inline-flex items-center gap-2 rounded-md bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900 dark:bg-night-accent dark:text-night dark:hover:bg-night-accent/85" href={`${base}/reference/`}>
             Browse the API reference
             <LucideIcon name="arrow-right" class="size-4 shrink-0" />
           </a>
-          <a class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-teal-700 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100" href={`${base}/OMSA.yaml`} download>
+          <a class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-teal-700 dark:border-night-border dark:bg-night dark:text-night-heading" href={`${base}/OMSA.yaml`} download>
             <LucideIcon name="download" class="size-4 shrink-0" />
             Download OMSA.yaml
           </a>
@@ -31,40 +31,40 @@ const description = 'An open API specification for booking public transport jour
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-12 md:py-16">
-    <h2 class="text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">How booking works</h2>
+    <h2 class="text-3xl font-semibold tracking-tight text-slate-950 dark:text-night-heading">How booking works</h2>
     <p class="mt-4 max-w-2xl leading-relaxed">
       OMSA gives transport operators, distributors and booking platforms a common way to turn a planned journey into a booking. It uses a package to hold the offers a traveller selects.
     </p>
     <ol role="list" class="mt-8 grid gap-6 md:grid-cols-3">
       <li class="border-t-2 border-teal-700 pt-4">
-        <h3 class="font-semibold text-slate-950 dark:text-slate-100">Find offers</h3>
+        <h3 class="font-semibold text-slate-950 dark:text-night-heading">Find offers</h3>
         <p class="mt-2 leading-relaxed">Request offers for the journey legs and compare prices and conditions.</p>
       </li>
       <li class="border-t-2 border-teal-700 pt-4">
-        <h3 class="font-semibold text-slate-950 dark:text-slate-100">Build and buy a package</h3>
+        <h3 class="font-semibold text-slate-950 dark:text-night-heading">Build and buy a package</h3>
         <p class="mt-2 leading-relaxed">Combine selected offers, add available seats or extras, then purchase and confirm the package.</p>
       </li>
       <li class="border-t-2 border-teal-700 pt-4">
-        <h3 class="font-semibold text-slate-950 dark:text-slate-100">Issue tickets and handle refunds</h3>
+        <h3 class="font-semibold text-slate-950 dark:text-night-heading">Issue tickets and handle refunds</h3>
         <p class="mt-2 leading-relaxed">Retrieve travel documents and check what refund options are available after purchase.</p>
       </li>
     </ol>
   </section>
 
-  <section class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+  <section class="border-y border-slate-200 bg-slate-50 dark:border-night-border dark:bg-night-surface">
     <div class="mx-auto max-w-6xl px-6 py-12 md:py-16">
-      <h2 class="text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">Design principles</h2>
+      <h2 class="text-3xl font-semibold tracking-tight text-slate-950 dark:text-night-heading">Design principles</h2>
       <dl class="mt-6 grid gap-6 md:grid-cols-3">
         <div>
-          <dt class="font-semibold text-slate-950 dark:text-slate-100">Reuse transport data and standards</dt>
+          <dt class="font-semibold text-slate-950 dark:text-night-heading">Reuse transport data and standards</dt>
           <dd class="mt-2 leading-relaxed">Build on Transmodel and NeTEx and reuse datasets already published through National Access Points.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-950 dark:text-slate-100">Make the next action clear</dt>
+          <dt class="font-semibold text-slate-950 dark:text-night-heading">Make the next action clear</dt>
           <dd class="mt-2 leading-relaxed">Describe supported operations and use links to indicate what a client can do with a resource in its current state.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-950 dark:text-slate-100">Support multiple modes</dt>
+          <dt class="font-semibold text-slate-950 dark:text-night-heading">Support multiple modes</dt>
           <dd class="mt-2 leading-relaxed">Use the same interface across modes, including rail, bus and shared mobility, with transparent pricing.</dd>
         </div>
       </dl>
@@ -73,31 +73,31 @@ const description = 'An open API specification for booking public transport jour
 
   <section class="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-[3fr_2fr] md:items-start md:py-16">
     <div>
-      <h2 class="text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">OMSA in European public transport</h2>
+      <h2 class="text-3xl font-semibold tracking-tight text-slate-950 dark:text-night-heading">OMSA in European public transport</h2>
       <p class="mt-4 leading-relaxed">
         OMSA is designed for booking journeys across public transport modes, including rail, bus and shared mobility.
       </p>
       <p class="mt-3 leading-relaxed">
         For rail, the EU’s Telematics Applications Technical Specification for Interoperability (TEL TSI) sets common rules for sharing data, including ticketing. The{' '}
-        <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-teal-300" href="https://www.era.europa.eu/domains/technical-specifications-interoperability-tsis/telematics-applications-tsi">European Union Agency for Railways (ERA) explains the framework and its implementation</a>.
+        <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-night-accent" href="https://www.era.europa.eu/domains/technical-specifications-interoperability-tsis/telematics-applications-tsi">European Union Agency for Railways (ERA) explains the framework and its implementation</a>.
       </p>
       <p class="mt-3 leading-relaxed">
-        Under <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-teal-300" href="https://eur-lex.europa.eu/eli/reg_impl/2026/253/oj">Commission Implementing Regulation (EU) 2026/253</a>, railway undertakings and distributors can agree to use OMSA as one of several interoperable options for checking availability and making reservations. ERA describes these options in{' '}
-        <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-teal-300" href="https://gitlab.com/era-europa-eu/public/era-telematics-tsi/tsi_telematics/-/raw/main/pdf/ERA_TD_B5.pdf">Technical Document B.5 (PDF)</a>.
+        Under <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-night-accent" href="https://eur-lex.europa.eu/eli/reg_impl/2026/253/oj">Commission Implementing Regulation (EU) 2026/253</a>, railway undertakings and distributors can agree to use OMSA as one of several interoperable options for checking availability and making reservations. ERA describes these options in{' '}
+        <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-night-accent" href="https://gitlab.com/era-europa-eu/public/era-telematics-tsi/tsi_telematics/-/raw/main/pdf/ERA_TD_B5.pdf">Technical Document B.5 (PDF)</a>.
       </p>
     </div>
     <div class="grid gap-3 md:mt-1">
-      <a class="group flex gap-4 rounded-lg border border-slate-200 p-5 hover:border-teal-700 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="https://gitlab.com/era-europa-eu/public/era-telematics-tsi/tsi_telematics/-/raw/main/pdf/ERA_TD_B5_B2.pdf">
-        <LucideIcon name="file-text" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-teal-300" />
+      <a class="group flex gap-4 rounded-lg border border-slate-200 p-5 hover:border-teal-700 hover:bg-slate-50 dark:border-night-border dark:hover:bg-night-surface" href="https://gitlab.com/era-europa-eu/public/era-telematics-tsi/tsi_telematics/-/raw/main/pdf/ERA_TD_B5_B2.pdf">
+        <LucideIcon name="file-text" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-night-accent" />
         <span>
-          <span class="block font-semibold text-teal-800 group-hover:underline dark:text-teal-300">ERA B.5 Annex B2 (PDF)</span>
+          <span class="block font-semibold text-teal-800 group-hover:underline dark:text-night-accent">ERA B.5 Annex B2 (PDF)</span>
           <span class="mt-1 block text-sm leading-relaxed">OMSA’s design principles and rail booking examples, published by ERA.</span>
         </span>
       </a>
-      <a class="group flex gap-4 rounded-lg border border-slate-200 p-5 hover:border-teal-700 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="https://www.era.europa.eu/">
-        <LucideIcon name="globe" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-teal-300" />
+      <a class="group flex gap-4 rounded-lg border border-slate-200 p-5 hover:border-teal-700 hover:bg-slate-50 dark:border-night-border dark:hover:bg-night-surface" href="https://www.era.europa.eu/">
+        <LucideIcon name="globe" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-night-accent" />
         <span>
-          <span class="block font-semibold text-teal-800 group-hover:underline dark:text-teal-300">European Union Agency for Railways</span>
+          <span class="block font-semibold text-teal-800 group-hover:underline dark:text-night-accent">European Union Agency for Railways</span>
           <span class="mt-1 block text-sm leading-relaxed">Official ERA website</span>
         </span>
       </a>

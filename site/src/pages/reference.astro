@@ -9,19 +9,56 @@ const specUrl = `${base}/OMSA.yaml`;
 
 <Page title="API reference | OMSA" description="Browse the Open Mobility Sales API specification.">
   <div class="mx-auto max-w-6xl px-6 py-10">
-    <h1 class="text-4xl font-bold tracking-tight text-slate-950 dark:text-slate-100">API reference</h1>
+    <h1 class="text-4xl font-bold tracking-tight text-slate-950 dark:text-night-heading">API reference</h1>
     <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-      <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-teal-300" href={specUrl} download>
+      <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent" href={specUrl} download>
         <LucideIcon name="download" class="size-4 shrink-0" />
         <span class="underline underline-offset-4">Download OMSA.yaml</span>
       </a>
-      <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-teal-300" href="https://editor.swagger.io/">Open Swagger Editor</a>
+      <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-night-accent" href="https://editor.swagger.io/">Open Swagger Editor</a>
     </div>
     <p class="mt-2 text-sm">To edit the specification, download the YAML and import it into Swagger Editor.</p>
     <noscript><p class="mt-4">The API reference uses JavaScript. You can download the YAML above.</p></noscript>
     <div id="api-reference" class="mt-6" data-spec-url={specUrl}></div>
   </div>
 </Page>
+
+<style is:global>
+  .dark-mode #api-reference .swagger-ui {
+    background: transparent;
+    color: var(--color-night-text);
+  }
+
+  .dark-mode #api-reference .swagger-ui .info .title {
+    color: var(--color-night-heading);
+  }
+
+  .dark-mode #api-reference .swagger-ui .scheme-container {
+    background: var(--color-night-surface);
+    border: 1px solid var(--color-night-border);
+    border-radius: 0.5rem;
+    box-shadow: none;
+  }
+
+  .dark-mode #api-reference .swagger-ui select,
+  .dark-mode #api-reference .swagger-ui .dialog-ux .modal-ux {
+    background-color: var(--color-night);
+    border-color: var(--color-night-border);
+  }
+
+  .dark-mode #api-reference .swagger-ui .info a,
+  .dark-mode #api-reference .swagger-ui .btn.authorize {
+    color: var(--color-night-accent);
+  }
+
+  .dark-mode #api-reference .swagger-ui .btn.authorize {
+    border-color: var(--color-night-accent);
+  }
+
+  .dark-mode #api-reference .swagger-ui .btn.authorize svg {
+    fill: currentColor;
+  }
+</style>
 
 <script>
   import SwaggerUI from 'swagger-ui-dist/swagger-ui-bundle.js';
