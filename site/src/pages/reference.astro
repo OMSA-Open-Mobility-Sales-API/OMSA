@@ -1,4 +1,5 @@
 ---
+import LucideIcon from '../components/LucideIcon.astro';
 import Page from '../layouts/Page.astro';
 import 'swagger-ui-dist/swagger-ui.css';
 
@@ -10,7 +11,10 @@ const specUrl = `${base}/OMSA.yaml`;
   <div class="mx-auto max-w-6xl px-6 py-10">
     <h1 class="text-4xl font-bold tracking-tight text-slate-950 dark:text-slate-100">API reference</h1>
     <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-      <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-teal-300" href={specUrl} download>Download OMSA.yaml</a>
+      <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-teal-300" href={specUrl} download>
+        <LucideIcon name="download" class="size-4 shrink-0" />
+        <span class="underline underline-offset-4">Download OMSA.yaml</span>
+      </a>
       <a class="font-medium text-teal-800 underline underline-offset-4 dark:text-teal-300" href="https://editor.swagger.io/">Open Swagger Editor</a>
     </div>
     <p class="mt-2 text-sm">To edit the specification, download the YAML and import it into Swagger Editor.</p>

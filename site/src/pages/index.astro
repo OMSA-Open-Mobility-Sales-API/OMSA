@@ -1,5 +1,6 @@
 ---
 import EuropeJourneyMap from '../components/EuropeJourneyMap.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import Page from '../layouts/Page.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -16,10 +17,12 @@ const description = 'An open API specification for booking and reserving multimo
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">{description}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a class="rounded-md bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900" href={`${base}/reference/`}>
+          <a class="inline-flex items-center gap-2 rounded-md bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900" href={`${base}/reference/`}>
             Browse the API reference
+            <LucideIcon name="arrow-right" class="size-4 shrink-0" />
           </a>
-          <a class="rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-teal-700 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100" href={`${base}/OMSA.yaml`} download>
+          <a class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-teal-700 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100" href={`${base}/OMSA.yaml`} download>
+            <LucideIcon name="download" class="size-4 shrink-0" />
             Download OMSA.yaml
           </a>
         </div>
@@ -85,20 +88,14 @@ const description = 'An open API specification for booking and reserving multimo
     </div>
     <div class="grid gap-3 md:mt-1">
       <a class="group flex gap-4 rounded-lg border border-slate-200 p-5 hover:border-teal-700 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="https://gitlab.com/era-europa-eu/public/era-telematics-tsi/tsi_telematics/-/raw/main/pdf/ERA_TD_B5_B2.pdf">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-teal-300">
-          <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h8" />
-        </svg>
+        <LucideIcon name="file-text" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-teal-300" />
         <span>
           <span class="block font-semibold text-teal-800 group-hover:underline dark:text-teal-300">ERA B.5 Annex B2 (PDF)</span>
           <span class="mt-1 block text-sm leading-relaxed">OMSA’s design principles and rail booking examples, published by ERA.</span>
         </span>
       </a>
       <a class="group flex gap-4 rounded-lg border border-slate-200 p-5 hover:border-teal-700 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="https://www.era.europa.eu/">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-teal-300">
-          <circle cx="12" cy="12" r="9" />
-          <ellipse cx="12" cy="12" rx="4" ry="9" />
-          <path d="M3 12h18" />
-        </svg>
+        <LucideIcon name="globe" class="mt-1 size-6 shrink-0 text-teal-800 dark:text-teal-300" />
         <span>
           <span class="block font-semibold text-teal-800 group-hover:underline dark:text-teal-300">European Union Agency for Railways</span>
           <span class="mt-1 block text-sm leading-relaxed">Official ERA website</span>

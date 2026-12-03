@@ -1,5 +1,6 @@
 ---
 import GitHubIcon from '../components/GitHubIcon.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import '../styles.css';
 
 const { title, description } = Astro.props;
@@ -85,10 +86,16 @@ const year = new Date().getUTCFullYear();
     <footer class="border-t border-slate-200 dark:border-slate-800">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-sm text-slate-600 dark:text-slate-400">
         <p>Open Mobility Sales API · {year}</p>
-        <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-teal-300" href={repository}>
-          <GitHubIcon />
-          <span class="underline underline-offset-4">OMSA on GitHub</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-teal-300" href={`${base}/credits/`}>
+            <LucideIcon name="file-text" class="size-4" />
+            <span class="underline underline-offset-4">Credits and licences</span>
+          </a>
+          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-teal-300" href={repository}>
+            <GitHubIcon />
+            <span class="underline underline-offset-4">OMSA on GitHub</span>
+          </a>
+        </div>
       </div>
     </footer>
   </body>
