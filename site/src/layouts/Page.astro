@@ -5,6 +5,7 @@ import '../styles.css';
 
 const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const repository = 'https://github.com/OMSA-Open-Mobility-Sales-API/OMSA';
 const year = new Date().getUTCFullYear();
 ---
@@ -56,13 +57,25 @@ const year = new Date().getUTCFullYear();
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
-    <a class="sr-only focus:not-sr-only focus:inline-block focus:p-4" href="#main">Skip to content</a>
+    <a id="skip-to-content" class="sr-only focus:not-sr-only focus:inline-block focus:p-4" href="#main">Skip to content</a>
     <header class="border-b border-slate-200 dark:border-night-border">
       <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-5">
-        <a class="text-xl font-bold tracking-tight text-slate-950 dark:text-night-heading" href={`${base}/`}>OMSA</a>
+        <a
+          class="text-xl font-bold tracking-tight text-slate-950 dark:text-night-heading"
+          href={`${base}/`}
+          aria-current={currentPath === base ? 'page' : undefined}
+        >OMSA</a>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
-          <a class="py-2 text-teal-800 dark:text-night-accent" href={`${base}/reference/`}>API reference</a>
-          <a class="py-2 text-teal-800 dark:text-night-accent" href={`${base}/implementations/`}>Implementations</a>
+          <a
+            class="py-2 text-teal-800 dark:text-night-accent"
+            href={`${base}/reference/`}
+            aria-current={currentPath === `${base}/reference` ? 'page' : undefined}
+          >API reference</a>
+          <a
+            class="py-2 text-teal-800 dark:text-night-accent"
+            href={`${base}/implementations/`}
+            aria-current={currentPath === `${base}/implementations` ? 'page' : undefined}
+          >Implementations</a>
           <div class="inline-flex divide-x divide-slate-200 rounded-md border border-slate-200 dark:divide-night-border dark:border-night-border">
             <a class="inline-flex items-center gap-2 px-3 py-2" href={repository}>
               <GitHubIcon />
@@ -92,14 +105,18 @@ const year = new Date().getUTCFullYear();
         </div>
       </nav>
     </header>
-    <main id="main" class="flex-1 pb-10">
+    <main id="main" tabindex="-1" class="flex-1 pb-10">
       <slot />
     </main>
     <footer class="border-t border-slate-200 dark:border-night-border">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-sm text-slate-600 dark:text-night-muted">
         <p>Open Mobility Sales API · {year}</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-night-accent" href={`${base}/credits/`}>
+          <a
+            class="inline-flex items-center gap-2 hover:text-teal-800 dark:hover:text-night-accent"
+            href={`${base}/credits/`}
+            aria-current={currentPath === `${base}/credits` ? 'page' : undefined}
+          >
             <LucideIcon name="file-text" class="size-4" />
             <span class="underline underline-offset-4">Credits and licences</span>
           </a>
@@ -110,5 +127,16 @@ const year = new Date().getUTCFullYear();
         </div>
       </div>
     </footer>
+    <script>
+      const main = document.getElementById('main');
+
+      if (main) {
+        document.getElementById('skip-to-content')?.addEventListener('click', (event) => {
+          event.preventDefault();
+          main.focus({ preventScroll: true });
+          main.scrollIntoView();
+        });
+      }
+    </script>
   </body>
 </html>
