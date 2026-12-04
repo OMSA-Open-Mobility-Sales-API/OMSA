@@ -15,6 +15,7 @@ const year = new Date().getUTCFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link id="site-icon" rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" data-light={`${base}/favicon.svg`} data-dark={`${base}/favicon-dark.svg`} />
     <title>{title}</title>
     <script is:inline>
       const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -30,6 +31,9 @@ const year = new Date().getUTCFullYear();
         const dark = themePreference ? themePreference === 'dark' : systemTheme.matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.documentElement.classList.toggle('dark-mode', dark);
+        const icon = document.getElementById('site-icon');
+        const iconPath = dark ? icon.dataset.dark : icon.dataset.light;
+        if (icon.getAttribute('href') !== iconPath) icon.setAttribute('href', iconPath);
         document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(dark));
       }
 
