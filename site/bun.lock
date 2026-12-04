@@ -9,6 +9,7 @@
         "astro": "7.4.14",
         "swagger-ui-dist": "5.36.0",
         "tailwindcss": "4.3.5",
+        "yaml": "2.9.1",
       },
     },
   },

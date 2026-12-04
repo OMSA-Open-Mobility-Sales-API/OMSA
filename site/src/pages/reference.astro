@@ -12,17 +12,23 @@ editorUrl.searchParams.set('url', 'https://raw.githubusercontent.com/OMSA-Open-M
 <Page title="API reference | OMSA" description="Browse the Open Mobility Sales API specification.">
   <div class="mx-auto max-w-6xl px-6 py-10">
     <h1 class="text-4xl font-bold tracking-tight text-slate-950 dark:text-night-heading">API reference</h1>
-    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-      <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent" href={specUrl} download>
-        <LucideIcon name="download" class="size-4 shrink-0" />
-        <span class="underline underline-offset-4">Download OMSA.yaml</span>
-      </a>
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      {['yaml', 'json'].map((format) => (
+        <a
+          class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent"
+          href={`${base}/OMSA.${format}`}
+          download
+        >
+          <LucideIcon name="download" class="size-4 shrink-0" />
+          <span class="underline underline-offset-4">Download OMSA.{format}</span>
+        </a>
+      ))}
       <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent" href={editorUrl.href}>
         <LucideIcon name="pencil" class="size-4 shrink-0" />
         <span class="underline underline-offset-4">Open in Swagger Editor</span>
       </a>
     </div>
-    <noscript><p class="mt-4">The API reference uses JavaScript. You can download the YAML above.</p></noscript>
+    <noscript><p class="mt-4">The API reference uses JavaScript. You can download the specification above.</p></noscript>
     <div id="api-reference" class="mt-6" data-spec-url={specUrl}></div>
   </div>
 </Page>
