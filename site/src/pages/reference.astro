@@ -34,39 +34,82 @@ editorUrl.searchParams.set('url', 'https://raw.githubusercontent.com/OMSA-Open-M
 </Page>
 
 <style is:global>
+  #api-reference .swagger-ui {
+    --reference-accent: var(--color-teal-800);
+    --reference-detail: var(--color-slate-800);
+
+    .info a,
+    .btn.authorize {
+      color: var(--reference-accent);
+    }
+
+    .btn.authorize {
+      border-color: currentColor;
+
+      svg {
+        color: inherit;
+        fill: currentColor;
+      }
+    }
+
+    .model .property-row > td,
+    .model .external-docs,
+    table.model tr.description {
+      color: var(--reference-detail);
+    }
+  }
+
+  :root:not(.dark-mode) #api-reference .swagger-ui {
+    .info .title small {
+      background-color: var(--color-slate-600);
+    }
+
+    .info .title .version-stamp {
+      background-color: var(--color-teal-800);
+    }
+
+    .opblock:is(.opblock-get, .opblock-post, .opblock-put, .opblock-patch, .opblock-delete, .opblock-deprecated) .opblock-summary-method {
+      color: var(--color-slate-950);
+      text-shadow: none;
+    }
+
+    .parameter__in,
+    .parameter__extension,
+    .model-title {
+      color: var(--reference-detail);
+    }
+
+    :is(.markdown, .renderedMarkdown) code {
+      color: var(--color-violet-900);
+    }
+  }
+
   .dark-mode #api-reference .swagger-ui {
+    --reference-accent: var(--color-night-accent);
+    --reference-detail: var(--color-night-text);
+
     background: transparent;
     color: var(--color-night-text);
-  }
 
-  .dark-mode #api-reference .swagger-ui .info .title {
-    color: var(--color-night-heading);
-  }
+    .info .title {
+      color: var(--color-night-heading);
+    }
 
-  .dark-mode #api-reference .swagger-ui .scheme-container {
-    background: var(--color-night-surface);
-    border: 1px solid var(--color-night-border);
-    border-radius: 0.5rem;
-    box-shadow: none;
-  }
+    .scheme-container {
+      background: var(--color-night-surface);
+      border: 1px solid var(--color-night-border);
+      border-radius: 0.5rem;
+      box-shadow: none;
+    }
 
-  .dark-mode #api-reference .swagger-ui select,
-  .dark-mode #api-reference .swagger-ui .dialog-ux .modal-ux {
-    background-color: var(--color-night);
-    border-color: var(--color-night-border);
-  }
+    .dialog-ux .modal-ux {
+      background-color: var(--color-night);
+      border-color: var(--color-night-border);
+    }
 
-  .dark-mode #api-reference .swagger-ui .info a,
-  .dark-mode #api-reference .swagger-ui .btn.authorize {
-    color: var(--color-night-accent);
-  }
-
-  .dark-mode #api-reference .swagger-ui .btn.authorize {
-    border-color: var(--color-night-accent);
-  }
-
-  .dark-mode #api-reference .swagger-ui .btn.authorize svg {
-    fill: currentColor;
+    .header-col {
+      color: var(--reference-detail);
+    }
   }
 </style>
 
@@ -82,6 +125,7 @@ editorUrl.searchParams.set('url', 'https://raw.githubusercontent.com/OMSA-Open-M
       deepLinking: true,
       docExpansion: 'list',
       supportedSubmitMethods: [],
+      syntaxHighlight: { activated: false },
       validatorUrl: null,
     });
   }

@@ -13,17 +13,19 @@
   --color-night-tint: #283b41;
 }
 
+:root {
+  color-scheme: light;
+  background-color: var(--color-white);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: var(--color-night);
+}
+
 @layer base {
-  :root {
-    color-scheme: light;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-  }
-
   body {
-    @apply bg-white text-slate-700 antialiased dark:bg-night dark:text-night-text;
+    @apply text-slate-700 antialiased dark:text-night-text;
   }
 
   :is(a, button):focus-visible {
