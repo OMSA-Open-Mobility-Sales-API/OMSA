@@ -36,3 +36,17 @@
     @apply text-teal-800 underline dark:text-night-accent;
   }
 }
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .press-feedback {
+      transition-property: background-color, border-color, color, scale;
+      transition-duration: 120ms;
+      transition-timing-function: ease-out;
+    }
+
+    .press-feedback:active {
+      transition-duration: 0ms;
+    }
+  }
+}

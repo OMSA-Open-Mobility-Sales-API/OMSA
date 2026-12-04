@@ -72,7 +72,14 @@ const year = new Date().getUTCFullYear();
               <GitHubIcon />
               Wiki
             </a>
-            <button id="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false" class="cursor-pointer px-3 py-2 hover:text-teal-800 dark:hover:text-night-accent">
+            <button
+              id="theme-toggle"
+              type="button"
+              hidden
+              aria-label="Dark mode"
+              aria-pressed="false"
+              class="press-feedback cursor-pointer px-3 py-2 hover:text-teal-800 active:bg-slate-100 dark:hover:text-night-accent dark:active:bg-night-border"
+            >
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 dark:hidden">
                 <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z" />
               </svg>

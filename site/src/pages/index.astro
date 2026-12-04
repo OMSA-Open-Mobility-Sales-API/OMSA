@@ -17,11 +17,18 @@ const description = 'An open API specification for booking public transport jour
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">{description}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a class="inline-flex items-center gap-2 rounded-md bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900 dark:bg-night-accent dark:text-night dark:hover:bg-night-accent/85" href={`${base}/reference/`}>
+          <a
+            class="press-feedback inline-flex items-center gap-2 rounded-md bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900 active:bg-teal-950 motion-safe:active:scale-[0.98] dark:bg-night-accent dark:text-night dark:hover:bg-night-accent/85 dark:active:bg-night-accent/75"
+            href={`${base}/reference/`}
+          >
             Browse the API reference
             <LucideIcon name="arrow-right" class="size-4 shrink-0" />
           </a>
-          <a class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-teal-700 dark:border-night-border dark:bg-night dark:text-night-heading" href={`${base}/OMSA.yaml`} download>
+          <a
+            class="press-feedback inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-teal-700 active:bg-slate-100 dark:border-night-border dark:bg-night dark:text-night-heading dark:active:bg-night-border"
+            href={`${base}/OMSA.yaml`}
+            download
+          >
             <LucideIcon name="download" class="size-4 shrink-0" />
             Download OMSA.yaml
           </a>
