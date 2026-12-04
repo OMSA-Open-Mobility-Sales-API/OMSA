@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-night: #1c2632;
+  --color-night-surface: #25313e;
+  --color-night-border: #3b4b59;
+  --color-night-map: #303f4b;
+  --color-night-heading: #e9eef0;
+  --color-night-text: #cbd5db;
+  --color-night-muted: #afbdc7;
+  --color-night-accent: #a4cfc4;
+  --color-night-tint: #283b41;
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-white);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: var(--color-night);
+}
+
+@layer base {
+  body {
+    @apply text-slate-700 antialiased dark:text-night-text;
+  }
+
+  :is(a, button):focus-visible {
+    @apply outline-2 outline-offset-4 outline-teal-700 dark:outline-night-accent;
+  }
+
+  nav a:hover {
+    @apply text-teal-800 underline dark:text-night-accent;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .press-feedback {
+      transition-property: background-color, border-color, color, scale;
+      transition-duration: 120ms;
+      transition-timing-function: ease-out;
+    }
+
+    .press-feedback:active {
+      transition-duration: 0ms;
+    }
+  }
+}

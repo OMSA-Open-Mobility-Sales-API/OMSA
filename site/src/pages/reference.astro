@@ -1,0 +1,132 @@
+---
+import LucideIcon from '../components/LucideIcon.astro';
+import Page from '../layouts/Page.astro';
+import 'swagger-ui-dist/swagger-ui.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const specUrl = `${base}/OMSA.yaml`;
+const editorUrl = new URL('https://editor.swagger.io/');
+editorUrl.searchParams.set('url', 'https://raw.githubusercontent.com/OMSA-Open-Mobility-Sales-API/OMSA/main/OMSA.yaml');
+---
+
+<Page title="API reference | OMSA" description="Browse the Open Mobility Sales API specification.">
+  <div class="mx-auto max-w-6xl px-6 py-10">
+    <h1 class="text-4xl font-bold tracking-tight text-slate-950 dark:text-night-heading">API reference</h1>
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      {['yaml', 'json'].map((format) => (
+        <a
+          class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent"
+          href={`${base}/OMSA.${format}`}
+          download
+        >
+          <LucideIcon name="download" class="size-4 shrink-0" />
+          <span class="underline underline-offset-4">Download OMSA.{format}</span>
+        </a>
+      ))}
+      <a class="inline-flex items-center gap-2 font-medium text-teal-800 dark:text-night-accent" href={editorUrl.href}>
+        <LucideIcon name="pencil" class="size-4 shrink-0" />
+        <span class="underline underline-offset-4">Open in Swagger Editor</span>
+      </a>
+    </div>
+    <noscript><p class="mt-4">The API reference uses JavaScript. You can download the specification above.</p></noscript>
+    <div id="api-reference" class="mt-6" data-spec-url={specUrl}></div>
+  </div>
+</Page>
+
+<style is:global>
+  #api-reference .swagger-ui {
+    --reference-accent: var(--color-teal-800);
+    --reference-detail: var(--color-slate-800);
+
+    .info a,
+    .btn.authorize {
+      color: var(--reference-accent);
+    }
+
+    .btn.authorize {
+      border-color: currentColor;
+
+      svg {
+        color: inherit;
+        fill: currentColor;
+      }
+    }
+
+    .model .property-row > td,
+    .model .external-docs,
+    table.model tr.description {
+      color: var(--reference-detail);
+    }
+  }
+
+  :root:not(.dark-mode) #api-reference .swagger-ui {
+    .info .title small {
+      background-color: var(--color-slate-600);
+    }
+
+    .info .title .version-stamp {
+      background-color: var(--color-teal-800);
+    }
+
+    .opblock:is(.opblock-get, .opblock-post, .opblock-put, .opblock-patch, .opblock-delete, .opblock-deprecated) .opblock-summary-method {
+      color: var(--color-slate-950);
+      text-shadow: none;
+    }
+
+    .parameter__in,
+    .parameter__extension,
+    .model-title {
+      color: var(--reference-detail);
+    }
+
+    :is(.markdown, .renderedMarkdown) code {
+      color: var(--color-violet-900);
+    }
+  }
+
+  .dark-mode #api-reference .swagger-ui {
+    --reference-accent: var(--color-night-accent);
+    --reference-detail: var(--color-night-text);
+
+    background: transparent;
+    color: var(--color-night-text);
+
+    .info .title {
+      color: var(--color-night-heading);
+    }
+
+    .scheme-container {
+      background: var(--color-night-surface);
+      border: 1px solid var(--color-night-border);
+      border-radius: 0.5rem;
+      box-shadow: none;
+    }
+
+    .dialog-ux .modal-ux {
+      background-color: var(--color-night);
+      border-color: var(--color-night-border);
+    }
+
+    .header-col {
+      color: var(--reference-detail);
+    }
+  }
+</style>
+
+<script>
+  import SwaggerUI from 'swagger-ui-dist/swagger-ui-bundle.js';
+
+  const reference = document.querySelector<HTMLElement>('#api-reference');
+
+  if (reference) {
+    SwaggerUI({
+      domNode: reference,
+      url: reference.dataset.specUrl,
+      deepLinking: true,
+      docExpansion: 'list',
+      supportedSubmitMethods: [],
+      syntaxHighlight: { activated: false },
+      validatorUrl: null,
+    });
+  }
+</script>
