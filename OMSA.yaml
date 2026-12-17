@@ -1556,7 +1556,10 @@ components:
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -1798,7 +1801,10 @@ components:
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -1840,7 +1846,10 @@ components:
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -2055,7 +2064,6 @@ components:
       x-tm: TRAVEL OFFER PACKAGE, CUSTOMER PURCHASE PACKAGE
       allOf:
       - $ref: "#/components/schemas/travelSpecification"
-      - $ref: "#/components/schemas/placeDefinitions"
       - type: object
         description: a purchased package is a registration of an agreement between end user and TO,
           to execute a package (=set of legs) according a specification, including all conditions
@@ -2065,6 +2073,8 @@ components:
           - price
           - offers
         properties:
+          placeDefinitions:
+            $ref: "#/components/schemas/placeDefinitions"
           type:
             type: string
             enum: [ package ]
@@ -3290,15 +3300,12 @@ components:
         maxProperties: 20
 
     placeDefinitions:
-      type: object
-      properties:
-        placeDefinitions:
-          description: Places that are not specified in an external data source (like a home address)
-          type: array
-          minItems: 0
-          maxItems: 3
-          items:
-            $ref: "#/components/schemas/postalAddress"
+      description: Places that are not specified in an external data source (like a home address)
+      type: array
+      minItems: 0
+      maxItems: 3
+      items:
+        $ref: "#/components/schemas/postalAddress"
 
     binaryTicket:
       allOf:
