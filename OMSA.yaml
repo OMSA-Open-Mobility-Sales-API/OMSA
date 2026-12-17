@@ -2161,13 +2161,6 @@ components:
     travelDocument:
       x-tm: TRAVEL DOCUMENT
       type: object
-      discriminator:
-        propertyName: travelDocumentType
-        mapping:
-          LINK: "#/components/schemas/externalTicket"
-          BARCODE: "#/components/schemas/binaryTicket"
-          QRCODE: "#/components/schemas/binaryTicket"
-          AZTECCODE: "#/components/schemas/binaryTicket"
       required:
         - startValidity
         - endValidity
@@ -3060,6 +3053,9 @@ components:
                 - $ref: "#/components/schemas/binaryTicket"
                 discriminator:
                   propertyName: type
+                  mapping:
+                    digital_ticket: "#/components/schemas/externalTicket"
+                    binary_ticket: "#/components/schemas/binaryTicket"
               links:
                 type: array
                 items:
