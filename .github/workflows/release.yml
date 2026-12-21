@@ -23,14 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify the release version
-        shell: ruby {0}
-        run: |
-          require 'yaml'
-
-          version = ENV.fetch('GITHUB_HEAD_REF').delete_prefix('release-')
-          abort 'Expected release-X.Y.Z' unless version.match?(/\A\d+\.\d+\.\d+\z/)
-          spec = YAML.safe_load_file('OMSA.yaml').dig('info', 'version')
-          abort "Expected info.version #{version}, got #{spec}" unless spec == version
+        run: ruby .github/scripts/validate-release-version.rb
 
       - name: Publish the merged specification
         env:
