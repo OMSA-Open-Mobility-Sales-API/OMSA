@@ -3209,6 +3209,7 @@ components:
         description: Binary information, like a image or certificate
         type: object
         required:
+          - type
           - contentType
           - base64
         properties:
@@ -3231,6 +3232,8 @@ components:
       - $ref: "#/components/schemas/travelDocument"
       - type: object
         description: External ticket, can be accessed using the links collection, with rel=ticket
+        required:
+          - type
         properties:
           type:
             type: string
