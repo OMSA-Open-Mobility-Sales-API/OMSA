@@ -1,0 +1,13 @@
+{
+  "bootstrap-sha": "6b0cb6946d05e990cf8f8c50b195aec0bf41fcc2",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "bump-minor-pre-major": true,
+      "exclude-paths": ["site", ".github"],
+      "extra-files": [
+        { "type": "generic", "path": "OMSA.yaml" }
+      ]
+    }
+  }
+}
