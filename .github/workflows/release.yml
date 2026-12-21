@@ -1,29 +1,49 @@
-name: Publish OMSA release
+name: OMSA release
 
 on:
   pull_request:
     branches: [main]
-    types: [closed]
+    types: [opened, synchronize, reopened, edited, closed]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  publish:
+  validate:
+    name: Validate release version
     if: >-
-      github.event.pull_request.merged &&
       github.repository == 'OMSA-Open-Mobility-Sales-API/OMSA' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.head_ref, 'release-')
+      startsWith(github.head_ref, 'release-') &&
+      (github.event.action != 'closed' || github.event.pull_request.merged)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.sha }}
+          persist-credentials: false
+
+      - name: Check info.version
+        shell: ruby {0}
+        run: |
+          require 'yaml'
+
+          version = ENV.fetch('GITHUB_HEAD_REF').delete_prefix('release-')
+          abort 'Expected release-X.Y.Z' unless version.match?(/\A\d+\.\d+\.\d+\z/)
+          spec = YAML.safe_load_file('OMSA.yaml').dig('info', 'version')
+          abort "Expected info.version #{version}, got #{spec}" unless spec == version
+
+  publish:
+    needs: validate
+    if: github.event.pull_request.merged
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.merge_commit_sha }}
           persist-credentials: false
-
-      - name: Verify the release version
-        run: ruby .github/scripts/validate-release-version.rb
 
       - name: Publish the merged specification
         env:
