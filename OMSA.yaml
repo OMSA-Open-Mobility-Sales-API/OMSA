@@ -2574,22 +2574,13 @@ components:
     usage:
       x-tm: USAGE PARAMETER
       type: object
-      discriminator:
-        propertyName: type
-        mapping:
-          INDIVIDUAL_TRAVELLER: "#/components/schemas/individualTraveller"
-          USER_PROFILE: "#/components/schemas/userProfile"
-          COMMERCIAL_PROFILE: "#/components/schemas/commercialProfile"
-          ENTITLEMENT: "#/components/schemas/entitlementGiven"
-          CARD_TYPE: "#/components/schemas/cardType"
-          CARD: "#/components/schemas/card"
-          LICENSE_TYPE: "#/components/schemas/licenseType"
-          LICENSE: "#/components/schemas/license"
-          ASSET: "#/components/schemas/travellingAsset"
       properties:
         type:
-          type: string
-          enum: [ individual_traveller, user_profile, companion_profile, commercial_profile, entitlement, card_type, card, license_type, license, asset ]
+          $ref: "#/components/schemas/usageType"
+
+    usageType:
+      type: string
+      enum: [ individual_traveller, user_profile, companion_profile, commercial_profile, entitlement, card_type, card, license_type, license, asset ]
 
     # parameters
     travellingAsset:
