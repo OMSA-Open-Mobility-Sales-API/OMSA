@@ -1,53 +1,48 @@
-name: Release OMSA
+name: Publish OMSA release
 
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, closed]
+    types: [closed]
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  publish:
     if: >-
+      github.event.pull_request.merged &&
       github.repository == 'OMSA-Open-Mobility-Sales-API/OMSA' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.head_ref, 'release-') &&
-      (github.event.action != 'closed' || github.event.pull_request.merged)
+      startsWith(github.head_ref, 'release-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.sha }}
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
           persist-credentials: false
-      - name: Check release version and extract notes
+
+      - name: Verify the release version
         shell: ruby {0}
         run: |
-          require 'json'
           require 'yaml'
 
           version = ENV.fetch('GITHUB_HEAD_REF').delete_prefix('release-')
           abort 'Expected release-X.Y.Z' unless version.match?(/\A\d+\.\d+\.\d+\z/)
           spec = YAML.safe_load_file('OMSA.yaml').dig('info', 'version')
-          manifest = JSON.parse(File.read('.release-please-manifest.json')).fetch('.')
-          abort "Expected #{version}, got spec #{spec} and manifest #{manifest}" unless spec == version && manifest == version
+          abort "Expected info.version #{version}, got #{spec}" unless spec == version
 
-          entry = File.read('CHANGELOG.md').split(/^## /, 3)[1]
-          heading, notes = entry.to_s.split("\n", 2)
-          abort "Missing changelog entry for #{version}" unless heading&.start_with?("[#{version}](") && !notes.to_s.strip.empty?
-          File.write('release-notes.md', notes.strip + "\n")
       - name: Publish the merged specification
-        if: github.event.pull_request.merged
         env:
           GH_TOKEN: ${{ github.token }}
           MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
-          tag="v${GITHUB_HEAD_REF#release-}"
+          version="${GITHUB_HEAD_REF#release-}"
+          tag="v$version"
           refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
           if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
             echo "::error::Tag $tag already exists"
             exit 1
           fi
           gh release create "$tag" OMSA.yaml --target "$MERGE_SHA" \
-            --title "OMSA ${tag#v}" --notes-file release-notes.md
+            --title "OMSA $version" --generate-notes
