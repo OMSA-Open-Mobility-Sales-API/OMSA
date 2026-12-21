@@ -2268,13 +2268,6 @@ components:
     travelDocument:
       x-tm: TRAVEL DOCUMENT
       type: object
-      discriminator:
-        propertyName: travelDocumentType
-        mapping:
-          LINK: "#/components/schemas/externalTicket"
-          BARCODE: "#/components/schemas/binaryTicket"
-          QRCODE: "#/components/schemas/binaryTicket"
-          AZTECCODE: "#/components/schemas/binaryTicket"
       required:
         - startValidity
         - endValidity
@@ -3158,6 +3151,9 @@ components:
                 - $ref: "#/components/schemas/binaryTicket"
                 discriminator:
                   propertyName: type
+                  mapping:
+                    digital_ticket: "#/components/schemas/externalTicket"
+                    binary_ticket: "#/components/schemas/binaryTicket"
               links:
                 type: array
                 items:
@@ -3311,6 +3307,7 @@ components:
         description: Binary information, like a image or certificate
         type: object
         required:
+          - type
           - contentType
           - base64
         properties:
@@ -3333,6 +3330,8 @@ components:
       - $ref: "#/components/schemas/travelDocument"
       - type: object
         description: External ticket, can be accessed using the links collection, with rel=ticket
+        required:
+          - type
         properties:
           type:
             type: string
