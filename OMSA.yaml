@@ -444,6 +444,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
