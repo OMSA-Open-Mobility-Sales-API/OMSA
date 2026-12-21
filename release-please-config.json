@@ -1,5 +1,5 @@
 {
-  "bootstrap-sha": "6b0cb6946d05e990cf8f8c50b195aec0bf41fcc2",
+  "bootstrap-sha": "a422f8189c10aef9760cb2bf54b907b060b13305",
   "packages": {
     ".": {
       "release-type": "simple",
