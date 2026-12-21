@@ -1,0 +1,80 @@
+name: Prepare OMSA release
+
+on:
+  create:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Existing release branch (release-X.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'OMSA-Open-Mobility-Sales-API/OMSA' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.ref_type == 'branch' && startsWith(github.ref_name, 'release-')))
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ inputs.branch || github.ref_name }}
+    concurrency: prepare-${{ inputs.branch || github.ref_name }}
+    steps:
+      - name: Check the branch name
+        run: |
+          if [[ ! "$BASE" =~ ^release-[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected release-X.Y.Z"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/${{ env.BASE }}
+
+      - name: Update info.version without reformatting the spec
+        shell: ruby {0}
+        run: |
+          require 'yaml'
+
+          version = ENV.fetch('BASE').delete_prefix('release-')
+          source = File.read('OMSA.yaml')
+          spec = YAML.safe_load(source)
+          exit if spec.fetch('info').fetch('version') == version
+
+          updated = source.sub(/^  version: \d+\.\d+\.\d+$/, "  version: #{version}")
+          spec['info']['version'] = version
+          abort 'Could not update info.version safely' unless YAML.safe_load(updated) == spec
+          File.write('OMSA.yaml', updated)
+
+      - name: Open the version bump PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- OMSA.yaml; then
+            exit 0
+          fi
+
+          version="${BASE#release-}"
+          head="chore/$version-version"
+          title="chore: set the spec version to $version"
+          existing=$(gh pr list --base "$BASE" --head "$head" --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Already open: $existing"
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$title" -- OMSA.yaml
+          if git ls-remote --exit-code --heads origin "refs/heads/$head"; then
+            git fetch origin "refs/heads/$head"
+            git diff --exit-code HEAD FETCH_HEAD
+          else
+            git push origin "HEAD:refs/heads/$head"
+          fi
+          gh pr create --base "$BASE" --head "$head" --title "$title" \
+            --body "Update info.version to match $BASE before merging it into main."
