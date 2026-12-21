@@ -1115,7 +1115,7 @@ components:
                 type: array
                 maxItems: 10
                 items:
-                  $ref: '#/components/schemas/error'
+                  $ref: '#/components/schemas/problemDetails'
     
     landingPageResponse:
       description: The reponse containing a landing page
@@ -3511,10 +3511,10 @@ components:
           $ref: "#/components/schemas/normalString"
 
     # base types
-    error:
+    problemDetails:
       type: object
       additionalProperties: false
-      description: JSON schema for exceptions based on RFC 7807
+      description: An error in the OMSA errors array, using fields from RFC 9457 (Problem Details for HTTP APIs).
       required:
         - errorcode
         - title
