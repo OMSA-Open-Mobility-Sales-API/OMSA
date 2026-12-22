@@ -2091,7 +2091,8 @@ components:
           type: string
           pattern: "^(unavailable_product)$"
         id:
-          $ref: "#/components/schemas/externalReference"
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
           description: The NeTEx id of the unavailable product.
         name:
           type: string
@@ -2125,10 +2126,12 @@ components:
       description: A service journey summary that contains both the service journey reference and the dated service journey reference.
       properties:
         datedServiceJourneyId:
-          $ref: "#/components/schemas/datedServiceJourneyReference"
+          allOf:
+          - $ref: "#/components/schemas/datedServiceJourneyReference"
           description: the dated service journey ID for the product
         serviceJourneyId:
-          $ref: "#/components/schemas/serviceJourneyReference"
+          allOf:
+          - $ref: "#/components/schemas/serviceJourneyReference"
           description: the service journey ID for the product
 
     product:
