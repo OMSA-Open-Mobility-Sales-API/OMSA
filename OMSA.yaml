@@ -1549,10 +1549,6 @@ components:
           type: string
           enum:
           - search_offer
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
@@ -1586,10 +1582,6 @@ components:
           type: string
           enum:
           - select_offers
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         offerIds:
           type: array
           items:
@@ -1605,10 +1597,6 @@ components:
           type: string
           enum:
           - package
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
 
@@ -1623,10 +1611,6 @@ components:
           type: string
           enum:
           - refund-option
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1688,10 +1672,6 @@ components:
           type: string
           enum:
           - change_times
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         from:
@@ -1735,10 +1715,6 @@ components:
           type: string
           enum:
           - asset
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1764,10 +1740,6 @@ components:
           type: string
           enum:
           - ancillary
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1791,10 +1763,6 @@ components:
           type: string
           enum:
           - purchase_package
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
@@ -1829,10 +1797,6 @@ components:
           type: string
           enum:
           - purchase_offers
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         offerIds:
           type: array
           items:
@@ -1871,10 +1835,6 @@ components:
           type: string
           enum:
           - redress
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         redressOptionId:
@@ -1890,10 +1850,6 @@ components:
           type: string
           enum:
           - extend_expiry_time
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         extensionReason:
