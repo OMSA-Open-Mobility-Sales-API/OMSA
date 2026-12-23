@@ -43,7 +43,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/bbox"
@@ -89,7 +88,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -138,7 +136,6 @@ paths:
         - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -187,7 +184,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -237,7 +233,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -281,7 +276,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -324,7 +318,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -367,7 +360,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -411,7 +403,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -455,7 +446,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -498,7 +488,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -541,7 +530,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -587,7 +575,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -630,7 +617,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -673,7 +659,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -718,7 +703,6 @@ paths:
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/legId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/bbox"
@@ -742,7 +726,6 @@ paths:
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/legId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
       responses:
@@ -767,7 +750,6 @@ paths:
         - $ref: "#/components/parameters/optionalTravellerId"
         - $ref: "#/components/parameters/optionalAncillaryId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       responses:
         "200":
           $ref: "#/components/responses/refundOptionsResponse"
@@ -786,7 +768,6 @@ paths:
       - collections
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/optionalLegId"
       responses:
@@ -827,7 +808,6 @@ paths:
         - collections
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/optionalCustomerReference"
@@ -854,7 +834,6 @@ paths:
         - OAuthPKI: []
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/packageIdPath"
       responses:
         "200":
@@ -3859,13 +3838,6 @@ components:
       required: true
       schema:
         type: string
-    authorization:
-      in: header
-      name: authorization
-      required: true
-      schema:
-        type: string
-      description: Header field, JWT must be supplied
     legId:
       in: query
       name: legId
