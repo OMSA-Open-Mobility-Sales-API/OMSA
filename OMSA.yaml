@@ -831,11 +831,13 @@ paths:
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/optionalCustomerReference"
+        - $ref: "#/components/parameters/optionalContactCustomerReference"
+        - $ref: "#/components/parameters/optionalExternalReference"
         - $ref: "#/components/parameters/optionalPackageId"
         - $ref: "#/components/parameters/optionalPackageStatus"
       responses:
         "200":
-          $ref: "#/components/responses/packagesResponse"
+          $ref: "#/components/responses/packageCollectionResponse"
         default:
           $ref: "#/components/responses/errorResponse"
 
@@ -1355,7 +1357,7 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/geojson'
-    packagesResponse:
+    packageCollectionResponse:
       description: A list of packages
       headers:
         Version:
@@ -3825,7 +3827,7 @@ components:
 
     optionalPackageStatus:
       in: query
-      name: packageStatus
+      name: status
       required: false
       description: Filter packages by their lifecycle status
       schema:
@@ -3882,12 +3884,26 @@ components:
     optionalCustomerReference:
       in: query
       name: customerReference
-      description: Customer reference used to filter packages for a specific customer
+      description: Filter by the customer who purchased and owns the package.
       required: false
       schema:
         $ref: '#/components/schemas/customerReference'
-
-
+    optionalContactCustomerReference:
+      in: query
+      name: contactCustomerReference
+      description: Filter by the customer who receives updates about the package.
+      required: false
+      schema:
+        $ref: '#/components/schemas/customerReference'
+    optionalExternalReference:
+      in: query
+      name: externalReference
+      description: Match any of the caller-supplied references. Repeat the parameter for multiple references.
+      required: false
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/externalReference'
     optionalAncillaryId:
       in: query
       name: ancillaryId
