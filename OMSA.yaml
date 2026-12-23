@@ -1577,6 +1577,12 @@ components:
             $ref: "#/components/schemas/travellingAsset"
 
     selectOffersInput:
+      description: >-
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. For example, a travel agent
+        can purchase a ticket for a child and name a parent or guardian as the contact.
+        Both IDs must refer to existing customers. A contact requires a customer.
+        If the contact is omitted, the customer receives updates.
       type: object
       required:
       - type
@@ -1595,9 +1601,9 @@ components:
           items:
             $ref: "#/components/schemas/offerReference"
         customer:
-          $ref: "#/components/schemas/customerRef"
+          $ref: "#/components/schemas/customerReference"
         contact:
-          $ref: "#/components/schemas/customerRef"
+          $ref: "#/components/schemas/customerReference"
         externalReference:
           description: Reference supplied by the caller and stored on the package for later lookup.
           allOf:
@@ -1827,6 +1833,12 @@ components:
             $ref: "#/components/schemas/travellingAsset"
 
     purchaseOffersInput:
+      description: >-
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. For example, a travel agent
+        can purchase a ticket for a child and name a parent or guardian as the contact.
+        Both IDs must refer to existing customers. A contact requires a customer.
+        If the contact is omitted, the customer receives updates.
       type: object
       required:
       - type
@@ -1846,9 +1858,9 @@ components:
           items:
             $ref: "#/components/schemas/offerReference"
         customer:
-          $ref: "#/components/schemas/customerRef"
+          $ref: "#/components/schemas/customerReference"
         contact:
-          $ref: "#/components/schemas/customerRef"
+          $ref: "#/components/schemas/customerReference"
         externalReference:
           description: Reference supplied by the caller and stored on the package for later lookup.
           allOf:
@@ -3443,22 +3455,6 @@ components:
           pattern: "^(GPS:|NSR:StopPlace:|P:)"
         name:
           $ref: "#/components/schemas/normalString"
-
-    customerRef:
-      x-tm: TRANSPORT CUSTOMER
-      type: object
-      description: >-
-        The customer purchases and owns the package. The contact receives updates.
-        Travellers are the people taking the journey. These roles can belong to
-        different people. For example, a travel agent can buy a ticket for a child
-        and name a parent or guardian as the contact.
-        Providing a contact requires a customer. If no contact is supplied, the
-        customer receives updates. Both references must identify existing customers.
-      required:
-        - id
-      properties:
-        id:
-          $ref: "#/components/schemas/customerReference"
 
     customerReference:
       $ref: "#/components/schemas/normalString"
