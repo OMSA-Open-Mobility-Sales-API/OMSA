@@ -33,7 +33,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/bbox"
@@ -79,7 +78,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -122,7 +120,6 @@ paths:
         - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -165,7 +162,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -208,7 +204,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -251,7 +246,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -294,7 +288,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -337,7 +330,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -380,7 +372,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -423,7 +414,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -466,7 +456,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -509,7 +498,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -552,7 +540,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -597,7 +584,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -640,7 +626,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -683,7 +668,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -719,7 +703,6 @@ paths:
       operationId: assetCollectionHandler
       summary: "Handles asset collections"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -729,7 +712,6 @@ paths:
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/legId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/bbox"
@@ -744,7 +726,6 @@ paths:
       operationId: ancillariesCollectionHandler
       summary: "Handles ancillaries collections"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -754,7 +735,6 @@ paths:
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/legId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
       responses:
@@ -768,7 +748,6 @@ paths:
       operationId: refundOptionHandler
       summary: "Handles refund options collections"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -780,7 +759,6 @@ paths:
         - $ref: "#/components/parameters/optionalTravellerId"
         - $ref: "#/components/parameters/optionalAncillaryId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       responses:
         "200":
           $ref: "#/components/responses/refundOptionsResponse"
@@ -792,7 +770,6 @@ paths:
       operationId: travelDocumentsCollectionHandler
       summary: "Handles travel documents"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -800,7 +777,6 @@ paths:
       - collections
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/optionalLegId"
       responses:
@@ -811,14 +787,12 @@ paths:
 
   /collections/datasources/items:
     get:
-      security:
-      - OpenData: []
+      security: []
       operationId: getDataSources
       summary: "Retrieves all (external) datasources, that are used in requests and responses"
       description: Retrieves all datasources
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       tags:
         - collections
       responses:
@@ -829,8 +803,7 @@ paths:
 
   /:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       operationId: landingPage
@@ -877,8 +850,7 @@ paths:
         default:
           $ref: '#/components/responses/errorResponse'
       summary: This document
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
   /conformance:
@@ -908,14 +880,12 @@ paths:
         default:
           $ref: '#/components/responses/errorResponse'
       summary: API conformance definition
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
   /collections:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: the feature collections in the dataset
@@ -939,8 +909,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /collections/{collectionId}:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: describe the feature collection with id `collectionId`
@@ -968,8 +937,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /processes:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: retrieve the list of available processes
@@ -1000,8 +968,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /processes/{processID}:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: retrieve a process description
@@ -1055,6 +1022,7 @@ paths:
 
   /oauth/token:
     post:
+      security: []
       operationId: tokenEndpoint
       summary: "Token Endpoint"
       description: This endpoint is used to obtain an access token and optionally an ID token
@@ -3724,13 +3692,6 @@ components:
       required: true
       schema:
         type: string
-    authorization:
-      in: header
-      name: authorization
-      required: true
-      schema:
-        type: string
-      description: Header field, JWT must be supplied
     legId:
       in: query
       name: legId
@@ -3913,12 +3874,6 @@ components:
         type: string
       required: false
   securitySchemes:
-    OpenData:
-      type: http
-      description: >-
-        this data set is open. If it is one of the options, it is up to the
-        implementing party whether it is open or not.
-      scheme: none
     BearerAuth:
       type: http
       description: >-
