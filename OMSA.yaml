@@ -4,7 +4,7 @@ info:
   version: 0.1.1
 
 servers:
-  - url: https://example.b5/
+  - url: https://example.b5
     description: example url
 
 tags:
@@ -23,7 +23,7 @@ tags:
 paths:
   /processes/search-offers/execute:
     post:
-      operationId: searchOfferHandler
+      operationId: searchOffersHandler
       summary: "Handles search offers"
       security:
         - BearerAuth: []
@@ -45,18 +45,19 @@ paths:
               type: object
               properties:
                 inputs:
-                  $ref: "#/components/schemas/searchOfferInput"
+                  $ref: "#/components/schemas/searchOffersInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
         "200":
-          $ref: "#/components/responses/searchOfferResponse"
+          $ref: "#/components/responses/searchOffersResponse"
         default:
           $ref: "#/components/responses/errorResponse"
       callbacks:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -99,6 +100,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -141,6 +143,7 @@ paths:
         jobCompleted:
           "{$request.body#/subscriber/successUri}":
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -183,6 +186,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -225,6 +229,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -267,6 +272,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -309,6 +315,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -351,6 +358,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -393,6 +401,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -435,6 +444,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -477,6 +487,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -519,6 +530,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -563,6 +575,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -605,6 +618,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -647,6 +661,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -805,6 +820,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /api:
     get:
+      operationId: getApiDocument
       description: This document
       parameters:
         - $ref: '#/components/parameters/f'
@@ -995,6 +1011,7 @@ paths:
 
   /oauth/token:
     post:
+      operationId: tokenEndpoint
       summary: "Token Endpoint"
       description: This endpoint is used to obtain an access token and optionally an ID token
         through different OAuth 2.0 grant types, including Client Credentials Flow.
@@ -1075,7 +1092,7 @@ components:
                   $ref: '#/components/schemas/problemDetails'
     
     landingPageResponse:
-      description: The reponse containing a landing page
+      description: The response containing a landing page
       headers:
         Version:
           $ref: '#/components/headers/version'
@@ -1213,7 +1230,7 @@ components:
             items:
               $ref: '#/components/schemas/ancillaryCollection'
 
-    searchOfferResponse:
+    searchOffersResponse:
       description: a search offer response
       headers:
         Version:
@@ -1495,7 +1512,7 @@ components:
             type: string
 
     # Inputs
-    searchOfferInput:
+    searchOffersInput:
       type: object
       required:
       - type
@@ -1506,14 +1523,13 @@ components:
           type: string
           enum:
           - search_offer
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -1543,10 +1559,6 @@ components:
           type: string
           enum:
           - select_offers
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         offerIds:
           type: array
           items:
@@ -1562,10 +1574,6 @@ components:
           type: string
           enum:
           - package
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
 
@@ -1580,10 +1588,6 @@ components:
           type: string
           enum:
           - refund-option
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1645,10 +1649,6 @@ components:
           type: string
           enum:
           - change_times
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         from:
@@ -1692,10 +1692,6 @@ components:
           type: string
           enum:
           - asset
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1721,10 +1717,6 @@ components:
           type: string
           enum:
           - ancillary
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1748,14 +1740,13 @@ components:
           type: string
           enum:
           - purchase_package
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -1786,10 +1777,6 @@ components:
           type: string
           enum:
           - purchase_offers
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         offerIds:
           type: array
           items:
@@ -1797,7 +1784,10 @@ components:
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -1828,10 +1818,6 @@ components:
           type: string
           enum:
           - redress
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         redressOptionId:
@@ -1847,10 +1833,6 @@ components:
           type: string
           enum:
           - extend_expiry_time
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         extensionReason:
@@ -2012,7 +1994,6 @@ components:
       x-tm: TRAVEL OFFER PACKAGE, CUSTOMER PURCHASE PACKAGE
       allOf:
       - $ref: "#/components/schemas/travelSpecification"
-      - $ref: "#/components/schemas/placeDefinitions"
       - type: object
         description: a purchased package is a registration of an agreement between end user and TO,
           to execute a package (=set of legs) according a specification, including all conditions
@@ -2022,6 +2003,8 @@ components:
           - price
           - offers
         properties:
+          placeDefinitions:
+            $ref: "#/components/schemas/placeDefinitions"
           type:
             type: string
             enum: [ package ]
@@ -2552,7 +2535,7 @@ components:
         - id
         properties:
           id:
-            $ref: "#/components/schemas/shortString"
+            $ref: "#/components/schemas/userProfileReference"
           count:
             $ref: "#/components/schemas/shortInt"
             default: 1
@@ -2939,7 +2922,7 @@ components:
       type: object
       description: driver or usage license for a specific user. Contains the number and the assetType you're allowed to operate (e.g. driver license for CAR)
       required:
-        - number
+        - licenseNumber
         - type
       properties:
         type:
@@ -2959,7 +2942,7 @@ components:
         type: object
         description: A category of license to use a certain asset class
         required:
-          - mode
+          - modes
         properties:
           modes:
             type: array
@@ -3011,7 +2994,7 @@ components:
       properties:
         amount:
           type: number
-          format: float
+          format: decimal
           description: This should be in the base unit as defined by the ISO 4217 currency code with the appropriate number of decimal places and omitting the currency symbol. e.g. if the price is in US Dollars the price would be 9.95. This is inclusive VAT
         taxPercentageUsed:
           $ref: "#/components/schemas/float"
@@ -3247,15 +3230,12 @@ components:
         maxProperties: 20
 
     placeDefinitions:
-      type: object
-      properties:
-        placeDefinitions:
-          description: Places that are not specified in an external data source (like a home address)
-          type: array
-          minItems: 0
-          maxItems: 3
-          items:
-            $ref: "#/components/schemas/postalAddress"
+      description: Places that are not specified in an external data source (like a home address)
+      type: array
+      minItems: 0
+      maxItems: 3
+      items:
+        $ref: "#/components/schemas/postalAddress"
 
     binaryTicket:
       allOf:
@@ -3390,6 +3370,9 @@ components:
 
     travellerReference:
       $ref: "#/components/schemas/normalString"
+
+    userProfileReference:
+      $ref: "#/components/schemas/shortString"
 
     productReference:
       type: object
@@ -3680,7 +3663,7 @@ components:
     acceptLanguage:
       in: header
       name: Accept-Language
-      required: true
+      required: false
       schema:
         $ref: '#/components/schemas/shortString'
       x-externalDocs:
