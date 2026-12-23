@@ -115,8 +115,8 @@ paths:
       operationId: addTravellerHandler
       summary: Add a new traveller to a package
       description: |
-        Add a new traveller to a package, or put a traveller who is already on the
-        package back on some of its legs.
+        Add a new traveller to a package. The traveller gets their own leg for each
+        journey section they travel on.
         Supported before purchase (package status offered or selected).
         An implementation may also support it after purchase. If the change then needs
         payment or confirmation, the returned package is pending until confirm-package.
@@ -214,7 +214,8 @@ paths:
       operationId: removeTravellerHandler
       summary: "Remove traveller processes"
       description: |
-        Remove a traveller from the whole package, or only from the listed legs.
+        Remove a traveller's legs from a package, either all of them or only the
+        listed ones. A traveller with no legs left is no longer part of the package.
         Supported before purchase (package status offered or selected).
         An implementation may also support it after purchase. If the change then needs
         payment or confirmation, the returned package is pending until confirm-package.
@@ -1687,8 +1688,7 @@ components:
         - type
         - packageId
       description: >-
-        Provide exactly one of individualTraveller, userProfile, travellingAsset or
-        travellerId.
+        Provide exactly one of individualTraveller, userProfile or travellingAsset.
       properties:
         type:
           type: string
@@ -1701,19 +1701,14 @@ components:
           $ref: "#/components/schemas/userProfile"
         travellingAsset:
           $ref: "#/components/schemas/travellingAsset"
-        travellerId:
-          description: >-
-            A traveller already on the package, to be put back on the legs in legIds.
-            Requires legIds.
-          allOf:
-            - $ref: "#/components/schemas/travellerReference"
         legIds:
           type: array
           minItems: 1
           description: >-
-            The legs to add the traveller to. Omit to add a new traveller to the whole
-            package. The legs in the returned package are authoritative. An
-            implementation that cannot add to single legs must reject the request.
+            Existing legs, usually of other travellers, that mark which journey sections
+            the new traveller joins. The new traveller gets their own leg for each of
+            these sections. Omit to join every section of the package. An implementation
+            that cannot add to single sections must reject the request.
           items:
             $ref: "#/components/schemas/legReference"
 
@@ -1759,9 +1754,9 @@ components:
           type: array
           minItems: 1
           description: >-
-            The legs to remove the traveller from. Omit to remove the traveller from the
-            whole package. An implementation that cannot remove from single legs must
-            reject the request, not remove the traveller from the whole package.
+            Legs of this traveller to remove. Omit to remove all of them. An
+            implementation that cannot remove single legs must reject the request, not
+            remove all of the traveller's legs.
           items:
             $ref: "#/components/schemas/legReference"
 
