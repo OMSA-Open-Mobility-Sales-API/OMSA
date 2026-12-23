@@ -13,7 +13,7 @@ For more information, please visit the OMSA wiki: https://github.com/OMSA-Open-M
 
 # How to make a release
 
-1. Create `release-X.Y.Z` from `main` in the upstream OMSA repository (for example, `release-0.2.0`).
+1. Create `release-X.Y.Z` from `main` (for example, `release-0.2.0`).
 2. Merge the planned changes into that branch and set `info.version` in `OMSA.yaml` to the matching version (for example, `0.2.0`).
 3. Open a PR from the release branch to `main`. Merge it once **Validate release version** passes.
 
