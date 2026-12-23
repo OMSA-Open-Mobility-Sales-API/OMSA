@@ -1560,24 +1560,7 @@ components:
       type: object
       required:
       - type
-      description: >-
-        Search for package options with at least one traveller, user profile
-        or travelling asset. These categories can be combined.
-      not:
-        type: object
-        properties:
-          travellers:
-            type: array
-            items: {}
-            maxItems: 0
-          profiles:
-            type: array
-            items: {}
-            maxItems: 0
-          travellingAssets:
-            type: array
-            items: {}
-            maxItems: 0
+      description: A package planning request, resulting in package options
       properties:
         type:
           type: string
