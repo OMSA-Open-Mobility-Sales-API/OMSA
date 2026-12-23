@@ -1,0 +1,61 @@
+name: OMSA release
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate release version
+    if: >-
+      github.repository == 'OMSA-Open-Mobility-Sales-API/OMSA' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'release-') &&
+      (github.event.action != 'closed' || github.event.pull_request.merged)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.sha }}
+          persist-credentials: false
+
+      - name: Check info.version
+        shell: ruby {0}
+        run: |
+          require 'yaml'
+
+          version = ENV.fetch('GITHUB_HEAD_REF').delete_prefix('release-')
+          abort 'Expected release-X.Y.Z' unless version.match?(/\A\d+\.\d+\.\d+\z/)
+          spec = YAML.safe_load_file('OMSA.yaml').dig('info', 'version')
+          abort "Expected info.version #{version}, got #{spec}" unless spec == version
+
+  publish:
+    needs: validate
+    if: github.event.pull_request.merged
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+
+      - name: Publish the merged specification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          version="${GITHUB_HEAD_REF#release-}"
+          tag="v$version"
+          refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
+            echo "::error::Tag $tag already exists"
+            exit 1
+          fi
+          gh release create "$tag" OMSA.yaml --target "$MERGE_SHA" \
+            --title "OMSA $version" --generate-notes

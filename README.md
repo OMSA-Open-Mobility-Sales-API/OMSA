@@ -10,3 +10,11 @@ The purpose of OMSA is to enable simple integrations between different public tr
 * Reuse (e.g. NeTEx, OTP outcomes)
 
 For more information, please visit the OMSA wiki: https://github.com/OMSA-Open-Mobility-Sales-API/OMSA/wiki
+
+# How to make a release
+
+1. Create `release-X.Y.Z` from `main` (for example, `release-0.2.0`).
+2. Merge the planned changes into that branch and set `info.version` in `OMSA.yaml` to the matching version (for example, `0.2.0`).
+3. Open a PR from the release branch to `main`. Merge it once **Validate release version** passes.
+
+The [release workflow](.github/workflows/release.yml) tags the merged commit as `vX.Y.Z` and publishes a GitHub release with generated notes and `OMSA.yaml` attached.
