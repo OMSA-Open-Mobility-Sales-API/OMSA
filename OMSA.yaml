@@ -3509,6 +3509,7 @@ components:
       type: object
       description: >-
         Problem details for an HTTP API response (RFC 9457).
+        Providers may include problem-specific extension members directly on this object.
         Clients must ignore unrecognized extension members.
       properties:
         type:
@@ -3518,7 +3519,7 @@ components:
             A URI reference that identifies the problem type.
             When this member is not present, its value is assumed to be "about:blank".
           default: "about:blank"
-          example: "https://example.b5/probs/out-of-stock"
+          example: "https://example.org/problems/validation-error"
         title:
           type: string
           description: >-
@@ -3544,35 +3545,46 @@ components:
             A URI reference that identifies the specific occurrence of the
             problem.  It may or may not yield further information if
             dereferenced.
-        validationErrors:
+        errors:
           type: array
+          minItems: 1
           description: >-
-            In case of a 400 Bad Request, a list of specific validation errors
-            that occurred.
+            Individual failures for a request validation problem, for example
+            in a 400 or 422 response. Omit this member for other problem types.
           items:
             $ref: '#/components/schemas/validationError'
         links:
           type: array
           items:
             $ref: '#/components/schemas/link'
-        customProperties:
-          $ref: '#/components/schemas/customProperties'
 
     validationError:
       type: object
-      description: A specific validation error for a field or parameter.
+      description: >-
+        A single validation failure. Use pointer for a request body or
+        parameter and in together for a request parameter, when applicable.
       required:
-        - name
-        - reason
+        - detail
       properties:
-        name:
-          $ref: '#/components/schemas/shortString'
-        reason:
-          $ref: '#/components/schemas/normalString'
-        value:
+        detail:
+          type: string
+          description: A human-readable explanation of the validation failure.
+        pointer:
           type: string
           description: >-
-            The invalid value as a string. Omit this field for sensitive values.
+            A JSON Pointer (RFC 6901) in URI fragment representation
+            identifying the affected part of the request body.
+          example: "#/inputs/travellers/0/id"
+        parameter:
+          type: string
+          description: The name of the affected request parameter.
+        in:
+          type: string
+          description: The location of the affected request parameter.
+          enum:
+            - query
+            - path
+            - header
 
     link:
       type: object
