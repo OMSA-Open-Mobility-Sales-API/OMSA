@@ -1596,6 +1596,12 @@ components:
             $ref: "#/components/schemas/offerReference"
         customer:
           $ref: "#/components/schemas/customerRef"
+        contact:
+          $ref: "#/components/schemas/customerRef"
+        externalReference:
+          description: Reference supplied by the caller and stored on the package for later lookup.
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
 
     packageInput:
       type: object
@@ -1841,6 +1847,12 @@ components:
             $ref: "#/components/schemas/offerReference"
         customer:
           $ref: "#/components/schemas/customerRef"
+        contact:
+          $ref: "#/components/schemas/customerRef"
+        externalReference:
+          description: Reference supplied by the caller and stored on the package for later lookup.
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
@@ -3436,8 +3448,12 @@ components:
       x-tm: TRANSPORT CUSTOMER
       type: object
       description: >-
-        Reference to the existing customer purchasing the package.
-        The customer may differ from the travellers. Unknown customer IDs are rejected.
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. These roles can belong to
+        different people. For example, a travel agent can buy a ticket for a child
+        and name a parent or guardian as the contact.
+        Providing a contact requires a customer. If no contact is supplied, the
+        customer receives updates. Both references must identify existing customers.
       required:
         - id
       properties:
