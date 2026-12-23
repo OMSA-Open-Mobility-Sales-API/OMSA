@@ -2118,19 +2118,18 @@ components:
     
     serviceJourneySummary:
       type: object
-      required:
-        - datedServiceJourneyId
-        - serviceJourneyId
-      description: A service journey summary that contains both the service journey reference and the dated service journey reference.
+      description: >-
+        Identifies the service journey associated with the product.
+        At least one of the two references should be provided.
       properties:
         datedServiceJourneyId:
           allOf:
           - $ref: "#/components/schemas/datedServiceJourneyReference"
-          description: the dated service journey ID for the product
+          description: The dated service journey ID for the product.
         serviceJourneyId:
           allOf:
           - $ref: "#/components/schemas/serviceJourneyReference"
-          description: the service journey ID for the product
+          description: The service journey ID for the product.
 
     product:
       x-tm: FARE PRODUCT
