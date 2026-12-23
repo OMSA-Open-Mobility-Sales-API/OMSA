@@ -114,6 +114,12 @@ paths:
     post:
       operationId: addTravellerHandler
       summary: Add a new traveller to a package
+      description: |
+        Add a new traveller to a package. The traveller gets their own leg for each
+        journey section they travel on.
+        Supported before purchase (package status offered or selected).
+        An implementation may also support it after purchase. If the change then needs
+        payment or confirmation, the returned package is pending until confirm-package.
       security:
         - BearerAuth: []
         - OAuth: []
@@ -129,9 +135,10 @@ paths:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/travellerInput"
+                  $ref: "#/components/schemas/addTravellerInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -157,6 +164,11 @@ paths:
     post:
       operationId: updateTravellerHandler
       summary: "Update traveller processes"
+      description: |
+        Replace the details of a traveller on a package.
+        Supported before purchase (package status offered or selected).
+        An implementation may also support it after purchase. If the change then needs
+        payment or confirmation, the returned package is pending until confirm-package.
       security:
         - BearerAuth: []
         - OAuth: []
@@ -172,9 +184,10 @@ paths:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/travellerInput"
+                  $ref: "#/components/schemas/updateTravellerInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -200,6 +213,12 @@ paths:
     post:
       operationId: removeTravellerHandler
       summary: "Remove traveller processes"
+      description: |
+        Remove a traveller's legs from a package, either all of them or only the
+        listed ones. A traveller with no legs left is no longer part of the package.
+        Supported before purchase (package status offered or selected).
+        An implementation may also support it after purchase. If the change then needs
+        payment or confirmation, the returned package is pending until confirm-package.
       security:
         - BearerAuth: []
         - OAuth: []
@@ -215,9 +234,10 @@ paths:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/travellerInput"
+                  $ref: "#/components/schemas/removeTravellerInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -1662,7 +1682,61 @@ components:
         optionId:
           $ref: "#/components/schemas/uuid"
 
-    travellerInput:
+    addTravellerInput:
+      type: object
+      required:
+        - type
+        - packageId
+      description: >-
+        Provide exactly one of individualTraveller, userProfile or travellingAsset.
+      properties:
+        type:
+          type: string
+          enum: [ add_traveller ]
+        packageId:
+          $ref: "#/components/schemas/packageReference"
+        individualTraveller:
+          $ref: "#/components/schemas/individualTraveller"
+        userProfile:
+          $ref: "#/components/schemas/userProfile"
+        travellingAsset:
+          $ref: "#/components/schemas/travellingAsset"
+        legIds:
+          type: array
+          minItems: 1
+          description: >-
+            Existing legs, usually of other travellers, that mark which journey sections
+            the new traveller joins. The new traveller gets their own leg for each of
+            these sections. Omit to join every section of the package. An implementation
+            that cannot add to single sections must reject the request.
+          items:
+            $ref: "#/components/schemas/legReference"
+
+    updateTravellerInput:
+      type: object
+      required:
+        - type
+        - packageId
+        - travellerId
+      description: >-
+        Provide exactly one of individualTraveller, userProfile or travellingAsset. It
+        replaces the current details of the traveller.
+      properties:
+        type:
+          type: string
+          enum: [ update_traveller ]
+        packageId:
+          $ref: "#/components/schemas/packageReference"
+        travellerId:
+          $ref: "#/components/schemas/travellerReference"
+        individualTraveller:
+          $ref: "#/components/schemas/individualTraveller"
+        userProfile:
+          $ref: "#/components/schemas/userProfile"
+        travellingAsset:
+          $ref: "#/components/schemas/travellingAsset"
+
+    removeTravellerInput:
       type: object
       required:
         - type
@@ -1671,16 +1745,20 @@ components:
       properties:
         type:
           type: string
-          enum: [ traveller ]
-        travellerId:
-          $ref: "#/components/schemas/travellerReference"
+          enum: [ remove_traveller ]
         packageId:
           $ref: "#/components/schemas/packageReference"
-        updatedTraveller:
-          oneOf:
-            - $ref: "#/components/schemas/individualTraveller"
-            - $ref: "#/components/schemas/userProfile"
-            - $ref: "#/components/schemas/travellingAsset"
+        travellerId:
+          $ref: "#/components/schemas/travellerReference"
+        legIds:
+          type: array
+          minItems: 1
+          description: >-
+            Legs of this traveller to remove. Omit to remove all of them. An
+            implementation that cannot remove single legs must reject the request, not
+            remove all of the traveller's legs.
+          items:
+            $ref: "#/components/schemas/legReference"
 
     travelSpecificationInput:
       x-tm: TRAVEL SPECIFICATION
