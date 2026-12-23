@@ -1594,6 +1594,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
+        customer:
+          $ref: "#/components/schemas/customerRef"
 
     packageInput:
       type: object
@@ -1837,6 +1839,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
+        customer:
+          $ref: "#/components/schemas/customerRef"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
@@ -3427,6 +3431,18 @@ components:
           pattern: "^(GPS:|NSR:StopPlace:|P:)"
         name:
           $ref: "#/components/schemas/normalString"
+
+    customerRef:
+      x-tm: TRANSPORT CUSTOMER
+      type: object
+      description: >-
+        Reference to the existing customer purchasing the package.
+        The customer may differ from the travellers. Unknown customer IDs are rejected.
+      required:
+        - id
+      properties:
+        id:
+          $ref: "#/components/schemas/customerReference"
 
     customerReference:
       $ref: "#/components/schemas/normalString"
