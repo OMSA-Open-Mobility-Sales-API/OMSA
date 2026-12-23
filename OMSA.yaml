@@ -1594,6 +1594,7 @@ components:
           allOf:
           - $ref: "#/components/schemas/dateTime"
         offerIds:
+          description: The package includes the travellers associated with the selected offers.
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
@@ -1789,7 +1790,6 @@ components:
       required:
       - type
       - packageId
-      - travellers
       properties:
         packageId:
           $ref: "#/components/schemas/packageReference"
@@ -1801,35 +1801,12 @@ components:
           description: timestamp of request
           allOf:
           - $ref: "#/components/schemas/dateTime"
-        specification:
-          allOf:
-          - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
-        pattern:
-          $ref: "#/components/schemas/tripPattern"
-        packageToExchange:
-          $ref: "#/components/schemas/packageReference"
-        travellers:
-          type: array
-          maxItems: 10
-          minItems: 1
-          items:
-            $ref: "#/components/schemas/individualTraveller"
-        profiles:
-          type: array
-          items:
-            $ref: "#/components/schemas/userProfile"
-        travellingAssets:
-          type: array
-          items:
-            $ref: "#/components/schemas/travellingAsset"
 
     purchaseOffersInput:
       type: object
       required:
       - type
       - offerIds
-      - travellers
       properties:
         type:
           type: string
@@ -1840,31 +1817,10 @@ components:
           allOf:
           - $ref: "#/components/schemas/dateTime"
         offerIds:
+          description: The package includes the travellers associated with the selected offers.
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
-        specification:
-          allOf:
-          - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
-        pattern:
-          $ref: "#/components/schemas/tripPattern"
-        packageToExchange:
-          $ref: "#/components/schemas/packageReference"
-        travellers:
-          type: array
-          maxItems: 10
-          minItems: 1
-          items:
-            $ref: "#/components/schemas/individualTraveller"
-        profiles:
-          type: array
-          items:
-            $ref: "#/components/schemas/userProfile"
-        travellingAssets:
-          type: array
-          items:
-            $ref: "#/components/schemas/travellingAsset"
 
     redressInput:
       type: object
