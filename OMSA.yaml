@@ -3000,7 +3000,7 @@ components:
       type: object
       description: driver or usage license for a specific user. Contains the number and the assetType you're allowed to operate (e.g. driver license for CAR)
       required:
-        - number
+        - licenseNumber
         - type
       properties:
         type:
@@ -3020,7 +3020,7 @@ components:
         type: object
         description: A category of license to use a certain asset class
         required:
-          - mode
+          - modes
         properties:
           modes:
             type: array
