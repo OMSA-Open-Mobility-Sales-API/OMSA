@@ -2398,7 +2398,7 @@ components:
             description: the name of the traveller, can be used to validate against ID cards
           customerReference:
             $ref: "#/components/schemas/customerReference"
-          customFields:
+          customProperties:
             $ref: '#/components/schemas/customProperties'
 
     travelParty:
@@ -2992,7 +2992,7 @@ components:
             description: references to accepting parties, only if applicable
             items:
               $ref: "#/components/schemas/organisationReference"
-          customFields:
+          customProperties:
             $ref: '#/components/schemas/customProperties'
 
     license:
@@ -3031,7 +3031,7 @@ components:
             description: in most countries a driver license has also a code. As TO you can exactly verify, based on this code if the license allows to operate it's assets, if the assetType too generic.
           issuingCountry:
             $ref: "#/components/schemas/country"
-          customFields:
+          customProperties:
             $ref: '#/components/schemas/customProperties'
 
     guarantee:
@@ -3370,7 +3370,7 @@ components:
           $ref: '#/components/schemas/paymentCategory'
         expirationDate:
           $ref: '#/components/schemas/dateTime'
-        customFields:
+        customProperties:
           $ref: '#/components/schemas/customProperties'
 
     paymentCategory:
