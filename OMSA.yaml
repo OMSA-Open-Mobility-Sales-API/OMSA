@@ -811,6 +811,57 @@ paths:
         default:
           $ref: "#/components/responses/errorResponse"
 
+  /collections/packages/items:
+    get:
+      operationId: packageCollectionHandler
+      summary: "Retrieve a history of purchased packages"
+      description: >-
+        Returns only packages the caller is authorized to access. Apply all
+        supplied filters to those packages before counting and paginating results.
+        The packages collection is discoverable through /collections.
+      security:
+        - BearerAuth: []
+        - OAuth: []
+        - OAuthPKI: []
+      tags:
+        - collections
+      parameters:
+        - $ref: "#/components/parameters/acceptLanguage"
+        - $ref: "#/components/parameters/authorization"
+        - $ref: "#/components/parameters/limit"
+        - $ref: "#/components/parameters/offset"
+        - $ref: "#/components/parameters/optionalCustomerReference"
+        - $ref: "#/components/parameters/optionalPackageId"
+        - $ref: "#/components/parameters/optionalPackageStatus"
+      responses:
+        "200":
+          $ref: "#/components/responses/packagesResponse"
+        default:
+          $ref: "#/components/responses/errorResponse"
+
+  /collections/packages/items/{packageId}:
+    get:
+      summary: Retrieve a single package
+      description: >-
+        Returns the package only if the caller is authorized to access it.
+      operationId: getPackage
+      tags: [collections]
+      security:
+        - BearerAuth: []
+        - OAuth: []
+        - OAuthPKI: []
+      parameters:
+        - $ref: "#/components/parameters/acceptLanguage"
+        - $ref: "#/components/parameters/authorization"
+        - $ref: "#/components/parameters/packageIdPath"
+      responses:
+        "200":
+          $ref: "#/components/responses/packageResponse"
+        "404":
+          $ref: "#/components/responses/errorResponse"
+        default:
+          $ref: "#/components/responses/errorResponse"
+
   /:
     get:
       security:
@@ -1304,6 +1355,22 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/geojson'
+    packagesResponse:
+      description: A list of packages
+      headers:
+        Version:
+          $ref: "#/components/headers/version"
+        Content-Language:
+          $ref: "#/components/headers/contentLanguage"
+        Expires:
+          schema:
+            $ref: "#/components/schemas/httpDate"
+          required: false
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/packageCollection"
+
   schemas:
     # OGC
     subscriber:
@@ -2049,6 +2116,34 @@ components:
             In case it is an alternative, specify clearly in the description what the financial consequences are.
           items:
             $ref: "#/components/schemas/link"
+
+    packageCollection:
+      type: object
+      required:
+        - type
+        - packages
+      properties:
+        type:
+          type: string
+          enum: ["PackageCollection"]
+        packages:
+          type: array
+          items:
+            $ref: "#/components/schemas/package"
+        numberMatched:
+          type: integer
+          minimum: 0
+          description: Number of authorized packages matching all filters before pagination
+        numberReturned:
+          type: integer
+          minimum: 0
+          description: Number of packages in this response
+        links:
+          type: array
+          description: Links to other pages of the filtered package collection.
+          items:
+            $ref: "#/components/schemas/link"
+
 
     # Major Transmodel objects
     package:
@@ -3720,6 +3815,22 @@ components:
         type: string
       required: false
       description: the identifier of a package
+    packageIdPath:
+      in: path
+      name: packageId
+      required: true
+      description: The unique identifier of the package to retrieve
+      schema:
+        type: string
+
+    optionalPackageStatus:
+      in: query
+      name: packageStatus
+      required: false
+      description: Filter packages by their lifecycle status
+      schema:
+        $ref: '#/components/schemas/packageStatus'
+
     acceptLanguage:
       in: header
       name: Accept-Language
@@ -3768,6 +3879,15 @@ components:
       required: false
       schema:
         $ref: '#/components/schemas/travellerReference'
+    optionalCustomerReference:
+      in: query
+      name: customerReference
+      description: Customer reference used to filter packages for a specific customer
+      required: false
+      schema:
+        $ref: '#/components/schemas/customerReference'
+
+
     optionalAncillaryId:
       in: query
       name: ancillaryId
