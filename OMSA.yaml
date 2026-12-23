@@ -1595,6 +1595,12 @@ components:
             $ref: "#/components/schemas/travellingAsset"
 
     selectOffersInput:
+      description: >-
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. For example, a travel agent
+        can purchase a ticket for a child and name a parent or guardian as the contact.
+        Both IDs must refer to existing customers. A contact requires a customer.
+        If the contact is omitted, the customer receives updates.
       type: object
       required:
       - type
@@ -1612,6 +1618,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
+        customer:
+          $ref: "#/components/schemas/customerReference"
+        contact:
+          $ref: "#/components/schemas/customerReference"
+        externalReference:
+          description: Reference supplied by the caller and stored on the package for later lookup.
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
 
     packageInput:
       type: object
@@ -1837,6 +1851,12 @@ components:
             $ref: "#/components/schemas/travellingAsset"
 
     purchaseOffersInput:
+      description: >-
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. For example, a travel agent
+        can purchase a ticket for a child and name a parent or guardian as the contact.
+        Both IDs must refer to existing customers. A contact requires a customer.
+        If the contact is omitted, the customer receives updates.
       type: object
       required:
       - type
@@ -1855,6 +1875,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
+        customer:
+          $ref: "#/components/schemas/customerReference"
+        contact:
+          $ref: "#/components/schemas/customerReference"
+        externalReference:
+          description: Reference supplied by the caller and stored on the package for later lookup.
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
