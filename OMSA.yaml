@@ -337,9 +337,10 @@ paths:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/packageInput"
+                  $ref: "#/components/schemas/purchaseOffersInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -379,9 +380,10 @@ paths:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/packageInput"
+                  $ref: "#/components/schemas/purchasePackageInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -547,9 +549,10 @@ paths:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/packageInput"
+                  $ref: "#/components/schemas/extendExpiryTimeInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -1785,8 +1788,11 @@ components:
       type: object
       required:
       - type
+      - packageId
       - travellers
       properties:
+        packageId:
+          $ref: "#/components/schemas/packageReference"
         type:
           type: string
           enum:
