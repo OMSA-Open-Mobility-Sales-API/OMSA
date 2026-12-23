@@ -1560,7 +1560,6 @@ components:
       type: object
       required:
       - type
-      - travellers
       description: A package planning request, resulting in package options
       properties:
         type:
