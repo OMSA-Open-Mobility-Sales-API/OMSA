@@ -2081,7 +2081,6 @@ components:
     
     unavailableProduct:
       type: object
-      x-tm: SALES OFFER PACKAGE
       required:
         - type
         - id
@@ -2093,10 +2092,10 @@ components:
         id:
           allOf:
           - $ref: "#/components/schemas/externalReference"
-          description: The NeTEx id of the unavailable product.
+          description: The ID of the unavailable product.
         name:
           type: string
-          description: human readable name for the product
+          description: The name of the unavailable product.
         serviceJourneySummary:
           $ref: "#/components/schemas/serviceJourneySummary"
         reason:
@@ -2119,7 +2118,6 @@ components:
     
     serviceJourneySummary:
       type: object
-      x-tm: SALES OFFER PACKAGE
       required:
         - datedServiceJourneyId
         - serviceJourneyId
