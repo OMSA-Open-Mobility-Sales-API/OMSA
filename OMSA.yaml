@@ -1521,6 +1521,7 @@ components:
       - type: object
         properties:
           inputs:
+            type: object
             additionalProperties:
               $ref: "#/components/schemas/inputDescription"
 
