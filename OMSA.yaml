@@ -1,10 +1,20 @@
 openapi: 3.0.0
 info:
-  title: Common Booking API
-  version: 0.1.1
+  title: Open Mobility Sales API
+  description: >-
+    An open API specification for booking public transport journeys across different
+    operators and modes.
+  version: 0.2.0
+  contact:
+    name: Open Mobility Sales API
+    url: https://omsa-open-mobility-sales-api.github.io/OMSA/
+
+externalDocs:
+  description: OMSA wiki
+  url: https://github.com/OMSA-Open-Mobility-Sales-API/OMSA/wiki
 
 servers:
-  - url: https://example.b5/
+  - url: https://example.b5
     description: example url
 
 tags:
@@ -23,7 +33,7 @@ tags:
 paths:
   /processes/search-offers/execute:
     post:
-      operationId: searchOfferHandler
+      operationId: searchOffersHandler
       summary: "Handles search offers"
       security:
         - BearerAuth: []
@@ -33,7 +43,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/bbox"
@@ -45,18 +54,19 @@ paths:
               type: object
               properties:
                 inputs:
-                  $ref: "#/components/schemas/searchOfferInput"
+                  $ref: "#/components/schemas/searchOffersInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
         "200":
-          $ref: "#/components/responses/searchOfferResponse"
+          $ref: "#/components/responses/searchOffersResponse"
         default:
           $ref: "#/components/responses/errorResponse"
       callbacks:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -78,7 +88,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -99,6 +108,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -112,6 +122,12 @@ paths:
     post:
       operationId: addTravellerHandler
       summary: Add a new traveller to a package
+      description: |
+        Add a new traveller to a package. The traveller gets their own leg for each
+        journey section they travel on.
+        Supported before purchase (package status offered or selected).
+        An implementation may also support it after purchase. If the change then needs
+        payment or confirmation, the returned package is pending until confirm-package.
       security:
         - BearerAuth: []
         - OAuth: []
@@ -120,16 +136,16 @@ paths:
         - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/travellerInput"
+                  $ref: "#/components/schemas/addTravellerInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -141,6 +157,7 @@ paths:
         jobCompleted:
           "{$request.body#/subscriber/successUri}":
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -154,6 +171,11 @@ paths:
     post:
       operationId: updateTravellerHandler
       summary: "Update traveller processes"
+      description: |
+        Replace the details of a traveller on a package.
+        Supported before purchase (package status offered or selected).
+        An implementation may also support it after purchase. If the change then needs
+        payment or confirmation, the returned package is pending until confirm-package.
       security:
         - BearerAuth: []
         - OAuth: []
@@ -162,16 +184,16 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/travellerInput"
+                  $ref: "#/components/schemas/updateTravellerInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -183,6 +205,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -196,6 +219,12 @@ paths:
     post:
       operationId: removeTravellerHandler
       summary: "Remove traveller processes"
+      description: |
+        Remove a traveller's legs from a package, either all of them or only the
+        listed ones. A traveller with no legs left is no longer part of the package.
+        Supported before purchase (package status offered or selected).
+        An implementation may also support it after purchase. If the change then needs
+        payment or confirmation, the returned package is pending until confirm-package.
       security:
         - BearerAuth: []
         - OAuth: []
@@ -204,16 +233,16 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/travellerInput"
+                  $ref: "#/components/schemas/removeTravellerInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -225,6 +254,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -246,7 +276,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -267,6 +296,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -288,7 +318,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -309,6 +338,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -330,16 +360,16 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/packageInput"
+                  $ref: "#/components/schemas/purchaseOffersInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -351,6 +381,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -372,16 +403,16 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/packageInput"
+                  $ref: "#/components/schemas/purchasePackageInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -393,48 +424,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
-              requestBody:
-                content:
-                  application/json:
-                    schema:
-                      $ref: '#/components/schemas/package'
-              responses:
-                "200":
-                  description: Results received successfully
-
-  /processes/2-phase-purchase-package/execute:
-    post:
-      operationId: twoPhasePurchasePackageHandler
-      summary: "Handles purchase processes"
-      security:
-        - BearerAuth: []
-        - OAuth: []
-        - OAuthPKI: []
-      tags:
-      - processes
-      parameters:
-        - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                inputs:
-                  $ref: "#/components/schemas/packageInput"
-                subscriber:
-                  $ref: "#/components/schemas/subscriber"
-      responses:
-        "200":
-          $ref: "#/components/responses/packageResponse"
-        default:
-          $ref: "#/components/responses/errorResponse"
-      callbacks:
-        jobCompleted:
-          '{$request.body#/subscriber/successUri}':
-            post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -456,7 +446,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -477,6 +466,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -498,7 +488,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -519,6 +508,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -540,16 +530,16 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [inputs]
               properties:
                 inputs:
-                  $ref: "#/components/schemas/packageInput"
+                  $ref: "#/components/schemas/extendExpiryTimeInput"
                 subscriber:
                   $ref: "#/components/schemas/subscriber"
       responses:
@@ -561,6 +551,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -584,7 +575,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -605,6 +595,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -626,7 +617,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -647,6 +637,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -668,7 +659,6 @@ paths:
       - processes
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       requestBody:
         required: true
         content:
@@ -689,6 +679,7 @@ paths:
         jobCompleted:
           '{$request.body#/subscriber/successUri}':
             post:
+              summary: "Callback completion notification"
               requestBody:
                 content:
                   application/json:
@@ -703,7 +694,6 @@ paths:
       operationId: assetCollectionHandler
       summary: "Handles asset collections"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -713,7 +703,6 @@ paths:
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/legId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
         - $ref: "#/components/parameters/bbox"
@@ -728,7 +717,6 @@ paths:
       operationId: ancillariesCollectionHandler
       summary: "Handles ancillaries collections"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -738,7 +726,6 @@ paths:
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/legId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/limit"
         - $ref: "#/components/parameters/offset"
       responses:
@@ -752,7 +739,6 @@ paths:
       operationId: refundOptionHandler
       summary: "Handles refund options collections"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -764,7 +750,6 @@ paths:
         - $ref: "#/components/parameters/optionalTravellerId"
         - $ref: "#/components/parameters/optionalAncillaryId"
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       responses:
         "200":
           $ref: "#/components/responses/refundOptionsResponse"
@@ -776,7 +761,6 @@ paths:
       operationId: travelDocumentsCollectionHandler
       summary: "Handles travel documents"
       security:
-        - OpenData: []
         - BearerAuth: []
         - OAuth: []
         - OAuthPKI: []
@@ -784,7 +768,6 @@ paths:
       - collections
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
         - $ref: "#/components/parameters/packageId"
         - $ref: "#/components/parameters/optionalLegId"
       responses:
@@ -795,14 +778,12 @@ paths:
 
   /collections/datasources/items:
     get:
-      security:
-      - OpenData: []
+      security: []
       operationId: getDataSources
       summary: "Retrieves all (external) datasources, that are used in requests and responses"
       description: Retrieves all datasources
       parameters:
         - $ref: "#/components/parameters/acceptLanguage"
-        - $ref: "#/components/parameters/authorization"
       tags:
         - collections
       responses:
@@ -811,10 +792,60 @@ paths:
         default:
           $ref: "#/components/responses/errorResponse"
 
+  /collections/packages/items:
+    get:
+      operationId: packageCollectionHandler
+      summary: "Retrieve a history of purchased packages"
+      description: >-
+        Returns only packages the caller is authorized to access. Apply all
+        supplied filters to those packages before counting and paginating results.
+        The packages collection is discoverable through /collections.
+      security:
+        - BearerAuth: []
+        - OAuth: []
+        - OAuthPKI: []
+      tags:
+        - collections
+      parameters:
+        - $ref: "#/components/parameters/acceptLanguage"
+        - $ref: "#/components/parameters/limit"
+        - $ref: "#/components/parameters/offset"
+        - $ref: "#/components/parameters/optionalCustomerReference"
+        - $ref: "#/components/parameters/optionalContactCustomerReference"
+        - $ref: "#/components/parameters/optionalExternalReference"
+        - $ref: "#/components/parameters/optionalPackageId"
+        - $ref: "#/components/parameters/optionalPackageStatus"
+      responses:
+        "200":
+          $ref: "#/components/responses/packageCollectionResponse"
+        default:
+          $ref: "#/components/responses/errorResponse"
+
+  /collections/packages/items/{packageId}:
+    get:
+      summary: Retrieve a single package
+      description: >-
+        Returns the package only if the caller is authorized to access it.
+      operationId: getPackage
+      tags: [collections]
+      security:
+        - BearerAuth: []
+        - OAuth: []
+        - OAuthPKI: []
+      parameters:
+        - $ref: "#/components/parameters/acceptLanguage"
+        - $ref: "#/components/parameters/packageIdPath"
+      responses:
+        "200":
+          $ref: "#/components/responses/packageResponse"
+        "404":
+          $ref: "#/components/responses/errorResponse"
+        default:
+          $ref: "#/components/responses/errorResponse"
+
   /:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       operationId: landingPage
@@ -847,6 +878,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /api:
     get:
+      operationId: getApiDocument
       description: This document
       parameters:
         - $ref: '#/components/parameters/f'
@@ -860,8 +892,7 @@ paths:
         default:
           $ref: '#/components/responses/errorResponse'
       summary: This document
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
   /conformance:
@@ -891,14 +922,12 @@ paths:
         default:
           $ref: '#/components/responses/errorResponse'
       summary: API conformance definition
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
   /collections:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: the feature collections in the dataset
@@ -922,8 +951,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /collections/{collectionId}:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: describe the feature collection with id `collectionId`
@@ -951,8 +979,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /processes:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: retrieve the list of available processes
@@ -983,8 +1010,7 @@ paths:
           $ref: '#/components/responses/errorResponse'
   /processes/{processID}:
     get:
-      security:
-        - OpenData: []
+      security: []
       tags:
         - discovery
       summary: retrieve a process description
@@ -1013,7 +1039,6 @@ paths:
               - assign-ancillary
               - purchase-offers
               - select-offers
-              - 2-phase-purchase-package
               - confirm-package
               - release-package
               - purchase-package
@@ -1038,6 +1063,8 @@ paths:
 
   /oauth/token:
     post:
+      security: []
+      operationId: tokenEndpoint
       summary: "Token Endpoint"
       description: This endpoint is used to obtain an access token and optionally an ID token
         through different OAuth 2.0 grant types, including Client Credentials Flow.
@@ -1100,25 +1127,19 @@ components:
   responses:
     errorResponse:
       description: >-
-        Bad request.
+        Problem details for the failed request.
       headers:
         Version:
           $ref: '#/components/headers/version'
         Content-Language:
           $ref: '#/components/headers/contentLanguage'
       content:
-        application/json:
+        application/problem+json:
           schema:
-            type: object
-            properties:
-              errors:
-                type: array
-                maxItems: 10
-                items:
-                  $ref: '#/components/schemas/problemDetails'
-    
+            $ref: '#/components/schemas/problemDetails'
+
     landingPageResponse:
-      description: The reponse containing a landing page
+      description: The response containing a landing page
       headers:
         Version:
           $ref: '#/components/headers/version'
@@ -1256,7 +1277,7 @@ components:
             items:
               $ref: '#/components/schemas/ancillaryCollection'
 
-    searchOfferResponse:
+    searchOffersResponse:
       description: a search offer response
       headers:
         Version:
@@ -1304,6 +1325,22 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/geojson'
+    packageCollectionResponse:
+      description: A list of packages
+      headers:
+        Version:
+          $ref: "#/components/headers/version"
+        Content-Language:
+          $ref: "#/components/headers/contentLanguage"
+        Expires:
+          schema:
+            $ref: "#/components/schemas/httpDate"
+          required: false
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/packageCollection"
+
   schemas:
     # OGC
     subscriber:
@@ -1493,6 +1530,7 @@ components:
       - type: object
         properties:
           inputs:
+            type: object
             additionalProperties:
               $ref: "#/components/schemas/inputDescription"
 
@@ -1538,25 +1576,23 @@ components:
             type: string
 
     # Inputs
-    searchOfferInput:
+    searchOffersInput:
       type: object
       required:
       - type
-      - travellers
       description: A package planning request, resulting in package options
       properties:
         type:
           type: string
           enum:
           - search_offer
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         specification:
           allOf:
           - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
+          - type: object
+            properties:
+              placeDefinitions:
+                $ref: "#/components/schemas/placeDefinitions"
         pattern:
           $ref: "#/components/schemas/tripPattern"
         packageToExchange:
@@ -1577,6 +1613,12 @@ components:
             $ref: "#/components/schemas/travellingAsset"
 
     selectOffersInput:
+      description: >-
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. For example, a travel agent
+        can purchase a ticket for a child and name a parent or guardian as the contact.
+        Both IDs must refer to existing customers. A contact requires a customer.
+        If the contact is omitted, the customer receives updates.
       type: object
       required:
       - type
@@ -1586,14 +1628,19 @@ components:
           type: string
           enum:
           - select_offers
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         offerIds:
+          description: The package includes the travellers associated with the selected offers.
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
+        customer:
+          $ref: "#/components/schemas/customerReference"
+        contact:
+          $ref: "#/components/schemas/customerReference"
+        externalReference:
+          description: Reference supplied by the caller and stored on the package for later lookup.
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
 
     packageInput:
       type: object
@@ -1605,10 +1652,6 @@ components:
           type: string
           enum:
           - package
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
 
@@ -1623,10 +1666,6 @@ components:
           type: string
           enum:
           - refund-option
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1657,7 +1696,61 @@ components:
         optionId:
           $ref: "#/components/schemas/uuid"
 
-    travellerInput:
+    addTravellerInput:
+      type: object
+      required:
+        - type
+        - packageId
+      description: >-
+        Provide exactly one of individualTraveller, userProfile or travellingAsset.
+      properties:
+        type:
+          type: string
+          enum: [ add_traveller ]
+        packageId:
+          $ref: "#/components/schemas/packageReference"
+        individualTraveller:
+          $ref: "#/components/schemas/individualTraveller"
+        userProfile:
+          $ref: "#/components/schemas/userProfile"
+        travellingAsset:
+          $ref: "#/components/schemas/travellingAsset"
+        legIds:
+          type: array
+          minItems: 1
+          description: >-
+            Existing legs, usually of other travellers, that mark which journey sections
+            the new traveller joins. The new traveller gets their own leg for each of
+            these sections. Omit to join every section of the package. An implementation
+            that cannot add to single sections must reject the request.
+          items:
+            $ref: "#/components/schemas/legReference"
+
+    updateTravellerInput:
+      type: object
+      required:
+        - type
+        - packageId
+        - travellerId
+      description: >-
+        Provide exactly one of individualTraveller, userProfile or travellingAsset. It
+        replaces the current details of the traveller.
+      properties:
+        type:
+          type: string
+          enum: [ update_traveller ]
+        packageId:
+          $ref: "#/components/schemas/packageReference"
+        travellerId:
+          $ref: "#/components/schemas/travellerReference"
+        individualTraveller:
+          $ref: "#/components/schemas/individualTraveller"
+        userProfile:
+          $ref: "#/components/schemas/userProfile"
+        travellingAsset:
+          $ref: "#/components/schemas/travellingAsset"
+
+    removeTravellerInput:
       type: object
       required:
         - type
@@ -1666,16 +1759,20 @@ components:
       properties:
         type:
           type: string
-          enum: [ traveller ]
-        travellerId:
-          $ref: "#/components/schemas/travellerReference"
+          enum: [ remove_traveller ]
         packageId:
           $ref: "#/components/schemas/packageReference"
-        updatedTraveller:
-          oneOf:
-            - $ref: "#/components/schemas/individualTraveller"
-            - $ref: "#/components/schemas/userProfile"
-            - $ref: "#/components/schemas/travellingAsset"
+        travellerId:
+          $ref: "#/components/schemas/travellerReference"
+        legIds:
+          type: array
+          minItems: 1
+          description: >-
+            Legs of this traveller to remove. Omit to remove all of them. An
+            implementation that cannot remove single legs must reject the request, not
+            remove all of the traveller's legs.
+          items:
+            $ref: "#/components/schemas/legReference"
 
     travelSpecificationInput:
       x-tm: TRAVEL SPECIFICATION
@@ -1688,10 +1785,6 @@ components:
           type: string
           enum:
           - change_times
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         from:
@@ -1735,10 +1828,6 @@ components:
           type: string
           enum:
           - asset
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1764,10 +1853,6 @@ components:
           type: string
           enum:
           - ancillary
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         offerId:
@@ -1785,80 +1870,44 @@ components:
       type: object
       required:
       - type
-      - travellers
+      - packageId
       properties:
+        packageId:
+          $ref: "#/components/schemas/packageReference"
         type:
           type: string
           enum:
           - purchase_package
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
-        specification:
-          allOf:
-          - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
-        pattern:
-          $ref: "#/components/schemas/tripPattern"
-        packageToExchange:
-          $ref: "#/components/schemas/packageReference"
-        travellers:
-          type: array
-          maxItems: 10
-          minItems: 1
-          items:
-            $ref: "#/components/schemas/individualTraveller"
-        profiles:
-          type: array
-          items:
-            $ref: "#/components/schemas/userProfile"
-        travellingAssets:
-          type: array
-          items:
-            $ref: "#/components/schemas/travellingAsset"
 
     purchaseOffersInput:
+      description: >-
+        The customer purchases and owns the package. The contact receives updates.
+        Travellers are the people taking the journey. For example, a travel agent
+        can purchase a ticket for a child and name a parent or guardian as the contact.
+        Both IDs must refer to existing customers. A contact requires a customer.
+        If the contact is omitted, the customer receives updates.
       type: object
       required:
       - type
       - offerIds
-      - travellers
       properties:
         type:
           type: string
           enum:
           - purchase_offers
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         offerIds:
+          description: The package includes the travellers associated with the selected offers.
           type: array
           items:
             $ref: "#/components/schemas/offerReference"
-        specification:
+        customer:
+          $ref: "#/components/schemas/customerReference"
+        contact:
+          $ref: "#/components/schemas/customerReference"
+        externalReference:
+          description: Reference supplied by the caller and stored on the package for later lookup.
           allOf:
-          - $ref: "#/components/schemas/requestedTravelSpecification"
-          - $ref: "#/components/schemas/placeDefinitions"
-        pattern:
-          $ref: "#/components/schemas/tripPattern"
-        packageToExchange:
-          $ref: "#/components/schemas/packageReference"
-        travellers:
-          type: array
-          maxItems: 10
-          minItems: 1
-          items:
-            $ref: "#/components/schemas/individualTraveller"
-        profiles:
-          type: array
-          items:
-            $ref: "#/components/schemas/userProfile"
-        travellingAssets:
-          type: array
-          items:
-            $ref: "#/components/schemas/travellingAsset"
+          - $ref: "#/components/schemas/externalReference"
 
     redressInput:
       type: object
@@ -1871,10 +1920,6 @@ components:
           type: string
           enum:
           - redress
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         redressOptionId:
@@ -1890,10 +1935,6 @@ components:
           type: string
           enum:
           - extend_expiry_time
-        timestamp:
-          description: timestamp of request
-          allOf:
-          - $ref: "#/components/schemas/dateTime"
         packageId:
           $ref: "#/components/schemas/packageReference"
         extensionReason:
@@ -2038,6 +2079,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/offer"
+        unavailableProducts:
+          type: array
+          items:
+            $ref: "#/components/schemas/unavailableProduct"
         numberMatched:
           type: integer
         numberReturned:
@@ -2050,12 +2095,39 @@ components:
           items:
             $ref: "#/components/schemas/link"
 
+    packageCollection:
+      type: object
+      required:
+        - type
+        - packages
+      properties:
+        type:
+          type: string
+          enum: ["PackageCollection"]
+        packages:
+          type: array
+          items:
+            $ref: "#/components/schemas/package"
+        numberMatched:
+          type: integer
+          minimum: 0
+          description: Number of authorized packages matching all filters before pagination
+        numberReturned:
+          type: integer
+          minimum: 0
+          description: Number of packages in this response
+        links:
+          type: array
+          description: Links to other pages of the filtered package collection.
+          items:
+            $ref: "#/components/schemas/link"
+
+
     # Major Transmodel objects
     package:
       x-tm: TRAVEL OFFER PACKAGE, CUSTOMER PURCHASE PACKAGE
       allOf:
       - $ref: "#/components/schemas/travelSpecification"
-      - $ref: "#/components/schemas/placeDefinitions"
       - type: object
         description: a purchased package is a registration of an agreement between end user and TO,
           to execute a package (=set of legs) according a specification, including all conditions
@@ -2065,6 +2137,8 @@ components:
           - price
           - offers
         properties:
+          placeDefinitions:
+            $ref: "#/components/schemas/placeDefinitions"
           type:
             type: string
             enum: [ package ]
@@ -2181,6 +2255,58 @@ components:
               description: The physical asset(s) used for the execution of the leg
             operator:
               $ref: "#/components/schemas/organisationReference"
+    
+    unavailableProduct:
+      type: object
+      required:
+        - type
+        - id
+        - reason
+      properties:
+        type:
+          type: string
+          pattern: "^(unavailable_product)$"
+        id:
+          allOf:
+          - $ref: "#/components/schemas/externalReference"
+          description: The ID of the unavailable product.
+        name:
+          type: string
+          description: The name of the unavailable product.
+        serviceJourneySummary:
+          $ref: "#/components/schemas/serviceJourneySummary"
+        reason:
+          $ref: "#/components/schemas/unavailableProductReason"
+
+    unavailableProductReason:
+      type: string
+      description: |-
+        Why the product cannot be purchased right now.
+
+        - SOLD_OUT refers to the product being out of stock.
+        - NOT_IN_PURCHASE_WINDOW means that the product has a purchase window prior to departure that has not yet opened.
+        - NO_LONGER_AVAILABLE means that this product is no longer available for purchase
+        - OTHER means that there was another reason that is not specified by this API
+      enum:
+        - SOLD_OUT
+        - NOT_IN_PURCHASE_WINDOW
+        - NO_LONGER_AVAILABLE
+        - OTHER
+    
+    serviceJourneySummary:
+      type: object
+      description: >-
+        Identifies the service journey associated with the product.
+        At least one of the two references should be provided.
+      properties:
+        datedServiceJourneyId:
+          allOf:
+          - $ref: "#/components/schemas/datedServiceJourneyReference"
+          description: The dated service journey ID for the product.
+        serviceJourneyId:
+          allOf:
+          - $ref: "#/components/schemas/serviceJourneyReference"
+          description: The service journey ID for the product.
 
     product:
       x-tm: FARE PRODUCT
@@ -2380,7 +2506,7 @@ components:
             description: the name of the traveller, can be used to validate against ID cards
           customerReference:
             $ref: "#/components/schemas/customerReference"
-          customFields:
+          customProperties:
             $ref: '#/components/schemas/customProperties'
 
     travelParty:
@@ -2595,7 +2721,7 @@ components:
         - id
         properties:
           id:
-            $ref: "#/components/schemas/shortString"
+            $ref: "#/components/schemas/userProfileReference"
           count:
             $ref: "#/components/schemas/shortInt"
             default: 1
@@ -2974,7 +3100,7 @@ components:
             description: references to accepting parties, only if applicable
             items:
               $ref: "#/components/schemas/organisationReference"
-          customFields:
+          customProperties:
             $ref: '#/components/schemas/customProperties'
 
     license:
@@ -2982,7 +3108,7 @@ components:
       type: object
       description: driver or usage license for a specific user. Contains the number and the assetType you're allowed to operate (e.g. driver license for CAR)
       required:
-        - number
+        - licenseNumber
         - type
       properties:
         type:
@@ -3002,7 +3128,7 @@ components:
         type: object
         description: A category of license to use a certain asset class
         required:
-          - mode
+          - modes
         properties:
           modes:
             type: array
@@ -3013,7 +3139,7 @@ components:
             description: in most countries a driver license has also a code. As TO you can exactly verify, based on this code if the license allows to operate it's assets, if the assetType too generic.
           issuingCountry:
             $ref: "#/components/schemas/country"
-          customFields:
+          customProperties:
             $ref: '#/components/schemas/customProperties'
 
     guarantee:
@@ -3054,7 +3180,7 @@ components:
       properties:
         amount:
           type: number
-          format: float
+          format: decimal
           description: This should be in the base unit as defined by the ISO 4217 currency code with the appropriate number of decimal places and omitting the currency symbol. e.g. if the price is in US Dollars the price would be 9.95. This is inclusive VAT
         taxPercentageUsed:
           $ref: "#/components/schemas/float"
@@ -3290,15 +3416,12 @@ components:
         maxProperties: 20
 
     placeDefinitions:
-      type: object
-      properties:
-        placeDefinitions:
-          description: Places that are not specified in an external data source (like a home address)
-          type: array
-          minItems: 0
-          maxItems: 3
-          items:
-            $ref: "#/components/schemas/postalAddress"
+      description: Places that are not specified in an external data source (like a home address)
+      type: array
+      minItems: 0
+      maxItems: 3
+      items:
+        $ref: "#/components/schemas/postalAddress"
 
     binaryTicket:
       allOf:
@@ -3352,7 +3475,7 @@ components:
           $ref: '#/components/schemas/paymentCategory'
         expirationDate:
           $ref: '#/components/schemas/dateTime'
-        customFields:
+        customProperties:
           $ref: '#/components/schemas/customProperties'
 
     paymentCategory:
@@ -3434,6 +3557,9 @@ components:
     travellerReference:
       $ref: "#/components/schemas/normalString"
 
+    userProfileReference:
+      $ref: "#/components/schemas/shortString"
+
     productReference:
       type: object
       required:
@@ -3497,6 +3623,9 @@ components:
         name:
           $ref: "#/components/schemas/normalString"
 
+    datedServiceJourneyReference:
+      $ref: "#/components/schemas/normalString"
+
     serviceJourneyReference:
       $ref: "#/components/schemas/normalString"
 
@@ -3513,44 +3642,84 @@ components:
     # base types
     problemDetails:
       type: object
-      additionalProperties: false
-      description: An error in the OMSA errors array, using fields from RFC 9457 (Problem Details for HTTP APIs).
-      required:
-        - errorcode
-        - title
+      description: >-
+        Problem details for an HTTP API response (RFC 9457).
+        Providers may include problem-specific extension members directly on this object.
+        Clients must ignore unrecognized extension members.
       properties:
-        errorcode:
-          $ref: '#/components/schemas/tinyInt'
-          description: The specific error code.
         type:
-          $ref: '#/components/schemas/tinyString'
-          description: The category of this type of error.
+          type: string
+          format: uri-reference
+          description: >-
+            A URI reference that identifies the problem type.
+            When this member is not present, its value is assumed to be "about:blank".
+          default: "about:blank"
+          example: "https://example.org/problems/validation-error"
         title:
-          $ref: '#/components/schemas/shortString'
+          type: string
           description: >-
             A short, human-readable summary of the problem type.  It SHOULD NOT
             change from occurrence to occurrence of the problem, except to match
             Content-Language
         status:
-          $ref: '#/components/schemas/tinyInt'
+          type: integer
+          minimum: 100
+          maximum: 599
           description: >-
-            The HTTP status code ([RFC7231], Section 6) generated by the origin
+            The HTTP status code ([RFC9110], Section 15) generated by the origin
             server for this occurrence of the problem.
         detail:
-          $ref: '#/components/schemas/longString'
+          type: string
           description: >-
             A human-readable explanation specific to this occurrence of the
             problem, matches Content-Language
         instance:
-          $ref: '#/components/schemas/url'
+          type: string
+          format: uri-reference
           description: >-
             A URI reference that identifies the specific occurrence of the
             problem.  It may or may not yield further information if
             dereferenced.
+        errors:
+          type: array
+          minItems: 1
+          description: >-
+            Individual failures for a request validation problem, for example
+            in a 400 or 422 response. Omit this member for other problem types.
+          items:
+            $ref: '#/components/schemas/validationError'
         links:
           type: array
           items:
             $ref: '#/components/schemas/link'
+
+    validationError:
+      type: object
+      description: >-
+        A single validation failure. Use pointer for a request body or
+        parameter and in together for a request parameter, when applicable.
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          description: A human-readable explanation of the validation failure.
+        pointer:
+          type: string
+          description: >-
+            A JSON Pointer (RFC 6901) in URI fragment representation
+            identifying the affected part of the request body.
+          example: "#/inputs/travellers/0/id"
+        parameter:
+          type: string
+          description: The name of the affected request parameter.
+        in:
+          type: string
+          description: The location of the affected request parameter.
+          enum:
+            - query
+            - path
+            - header
 
     link:
       type: object
@@ -3720,10 +3889,26 @@ components:
         type: string
       required: false
       description: the identifier of a package
+    packageIdPath:
+      in: path
+      name: packageId
+      required: true
+      description: The unique identifier of the package to retrieve
+      schema:
+        type: string
+
+    optionalPackageStatus:
+      in: query
+      name: status
+      required: false
+      description: Filter packages by their lifecycle status
+      schema:
+        $ref: '#/components/schemas/packageStatus'
+
     acceptLanguage:
       in: header
       name: Accept-Language
-      required: true
+      required: false
       schema:
         $ref: '#/components/schemas/shortString'
       x-externalDocs:
@@ -3740,13 +3925,6 @@ components:
       required: true
       schema:
         type: string
-    authorization:
-      in: header
-      name: authorization
-      required: true
-      schema:
-        type: string
-      description: Header field, JWT must be supplied
     legId:
       in: query
       name: legId
@@ -3768,6 +3946,29 @@ components:
       required: false
       schema:
         $ref: '#/components/schemas/travellerReference'
+    optionalCustomerReference:
+      in: query
+      name: customerReference
+      description: Filter by the customer who purchased and owns the package.
+      required: false
+      schema:
+        $ref: '#/components/schemas/customerReference'
+    optionalContactCustomerReference:
+      in: query
+      name: contactCustomerReference
+      description: Filter by the customer who receives updates about the package.
+      required: false
+      schema:
+        $ref: '#/components/schemas/customerReference'
+    optionalExternalReference:
+      in: query
+      name: externalReference
+      description: Match any of the caller-supplied references. Repeat the parameter for multiple references.
+      required: false
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/externalReference'
     optionalAncillaryId:
       in: query
       name: ancillaryId
@@ -3929,12 +4130,6 @@ components:
         type: string
       required: false
   securitySchemes:
-    OpenData:
-      type: http
-      description: >-
-        this data set is open. If it is one of the options, it is up to the
-        implementing party whether it is open or not.
-      scheme: none
     BearerAuth:
       type: http
       description: >-
