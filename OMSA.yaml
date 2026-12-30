@@ -4,7 +4,7 @@ info:
   description: >-
     An open API specification for booking public transport journeys across different
     operators and modes.
-  version: 0.2.0
+  version: 0.3.0
   contact:
     name: Open Mobility Sales API
     url: https://omsa-open-mobility-sales-api.github.io/OMSA/
