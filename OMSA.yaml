@@ -2273,8 +2273,14 @@ components:
         name:
           type: string
           description: The name of the unavailable product.
-        serviceJourneySummary:
-          $ref: "#/components/schemas/serviceJourneySummary"
+        serviceJourney:
+          allOf:
+          - $ref: "#/components/schemas/serviceJourneyReference"
+          description: The service journey ID for the product.
+        datedServiceJourney:
+          allOf:
+          - $ref: "#/components/schemas/datedServiceJourneyReference"
+          description: The dated service journey ID for the product.
         reason:
           $ref: "#/components/schemas/unavailableProductReason"
 
@@ -2292,21 +2298,6 @@ components:
         - NOT_IN_PURCHASE_WINDOW
         - NO_LONGER_AVAILABLE
         - OTHER
-    
-    serviceJourneySummary:
-      type: object
-      description: >-
-        Identifies the service journey associated with the product.
-        At least one of the two references should be provided.
-      properties:
-        datedServiceJourneyId:
-          allOf:
-          - $ref: "#/components/schemas/datedServiceJourneyReference"
-          description: The dated service journey ID for the product.
-        serviceJourneyId:
-          allOf:
-          - $ref: "#/components/schemas/serviceJourneyReference"
-          description: The service journey ID for the product.
 
     product:
       x-tm: FARE PRODUCT
